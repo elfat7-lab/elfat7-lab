@@ -470,7 +470,7 @@ input,textarea,select,[contenteditable="true"]{-webkit-user-select:text;user-sel
 
 const translations={
  en:{
- skip:"Skip to content",installApp:"Install app",installHelp:"To install: open your browser menu and choose Add to Home screen or Install app.",logoAlt:"Official Al Fath Poultry Disease Diagnostic Laboratory logo",receiptMessage:"The payment has been made. I am sending the payment receipt for confirmation.",eyebrow:"Scientific Poultry Diagnostics • Specialized Expertise",
+ skip:"Skip to content",installApp:"Install app",installHelp:"To install on iPhone: tap the Share button in Safari, scroll the menu, then choose Add to Home Screen and tap Add.\n\nOn Android: choose Install app or Add to Home screen from your browser menu.",logoAlt:"Official Al Fath Poultry Disease Diagnostic Laboratory logo",receiptMessage:"The payment has been made. I am sending the payment receipt for confirmation.",eyebrow:"Scientific Poultry Diagnostics • Specialized Expertise",
  heroTitle:"Al Fath Poultry Disease Diagnostic Laboratory",
  heroSub:"Scientific accuracy is the foundation of sound decisions. We combine laboratory examination and diagnostic testing to build a clearer understanding of each case and support informed decision-making.",
  heroTag:"Scientific expertise for the poultry industry",
@@ -518,7 +518,7 @@ const translations={
  formTitle:"Test Request / Enquiry – Al Fath Laboratory",formName:"Name",formPhone:"Phone",formBirds:"Bird type",formAge:"Flock age",formGovernorate:"Governorate",formLocation:"Laboratory location / collection point",formDetails:"Case details",notSpecified:"Not specified",notProvided:"Not provided"
  },
  ar:{
- skip:"تجاوز إلى المحتوى",installApp:"تثبيت التطبيق",installHelp:"لتثبيت التطبيق: افتح قائمة المتصفح واختر «إضافة إلى الشاشة الرئيسية» أو «تثبيت التطبيق».",logoAlt:"الشعار الأصلي لمعمل الفتح لتشخيص أمراض الدواجن",receiptMessage:"تم التحويل، وأرسل إيصال الدفع للتأكيد.",eyebrow:"تشخيص معملي موثوق • خدمة ومتابعة",heroTitle:"معمل الفتح لتشخيص أمراض الدواجن",
+ skip:"تجاوز إلى المحتوى",installApp:"تثبيت التطبيق",installHelp:"لتثبيت معمل الفتح على iPhone:\n1) افتح الموقع من متصفح Safari.\n2) اضغط زر المشاركة أسفل الشاشة (مربع وسهم لأعلى).\n3) مرّر قائمة المشاركة لأعلى واختر «إضافة إلى الشاشة الرئيسية».\n4) اضغط «إضافة» بالأعلى.\n\nعلى Android: اختر «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية» من قائمة المتصفح.",logoAlt:"الشعار الأصلي لمعمل الفتح لتشخيص أمراض الدواجن",receiptMessage:"تم التحويل، وأرسل إيصال الدفع للتأكيد.",eyebrow:"تشخيص معملي موثوق • خدمة ومتابعة",heroTitle:"معمل الفتح لتشخيص أمراض الدواجن",
  heroSub:"العلم أساس التشخيص السليم والقرار الصحيح. تواصل مع أقرب فرع، واعرف موقعه، واطّلع على وسائل الدفع المعتمدة.",
  heroTag:"خبرة علمية لخدمة قطاع الدواجن",navLabel:"التنقل داخل الموقع",navServices:"الخدمات",navCases:"الحالات التشخيصية",navWhy:"لماذا المعمل؟",casesTitle:"الحالات التشخيصية",casesIntro:"نماذج من الحالات التي ساهم الفحص المعملي والاختبارات التشخيصية في الوصول إلى فهم أوضح لها.",casesComingTitle:"توثيق الحالات قيد الإعداد",casesComingDesc:"نعرض الحالات المكتملة تشخيصيًا بعد مراجعة نتائجها والتأكد من إمكانية نشر تفاصيلها.",casesBrowse:"استعراض الحالات التشخيصية",navRequest:"طلب فحص",navFaq:"الأسئلة الشائعة",navContact:"التواصل والفروع",
  introTitle:"خدمات المعمل ووسائل التواصل",introSub:"اختر الفرع أولًا لتظهر لك بيانات التواصل والموقع.",branchLabel:"الفرع الذي تتواصل معه",
@@ -656,7 +656,21 @@ installButton.addEventListener('click',async()=>{
   deferredInstallPrompt=null;
   installButton.hidden=true;
  }else{
-  alert(translations[document.documentElement.lang].installHelp);
+  const ua=navigator.userAgent||'';
+  const isIOS=/iPhone|iPad|iPod/i.test(ua)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+  const isSafari=isIOS&&/Safari/i.test(ua)&&!/CriOS|FxiOS|EdgiOS|OPiOS/i.test(ua);
+  const lang=document.documentElement.lang==='en'?'en':'ar';
+  if(isIOS&&isSafari){
+   alert(lang==='ar'
+    ?'لتثبيت معمل الفتح على iPhone:\\n1) اضغط زر المشاركة أسفل الشاشة (مربع وسهم لأعلى).\\n2) مرّر قائمة المشاركة لأعلى.\\n3) اختر «إضافة إلى الشاشة الرئيسية».\\n4) اضغط «إضافة» بالأعلى.'
+    :'To install Al Fath on iPhone:\\n1) Tap the Share button in Safari.\\n2) Scroll up in the share menu.\\n3) Choose “Add to Home Screen”.\\n4) Tap “Add”.');
+  }else if(isIOS){
+   alert(lang==='ar'
+    ?'لإضافة الموقع كتطبيق على iPhone، افتحه في Safari ثم اضغط زر المشاركة واختر «إضافة إلى الشاشة الرئيسية».'
+    :'To add this website as an app on iPhone, open it in Safari, tap Share, then choose “Add to Home Screen”.');
+  }else{
+   alert(translations[document.documentElement.lang].installHelp);
+  }
  }
 });
 window.addEventListener('appinstalled',()=>{installButton.hidden=true;});
