@@ -1,4 +1,4 @@
-const CACHE_NAME='elfat7-pwa-v1';
+const CACHE_NAME='elfat7-pwa-v2';
 const APP_SHELL=['./','./index.html','./case-studies.html','./logo-elfat7-transparent.png','./app-icon.svg','./manifest.webmanifest'];
 self.addEventListener('install',event=>{
  event.waitUntil(caches.open(CACHE_NAME).then(cache=>cache.addAll(APP_SHELL)).then(()=>self.skipWaiting()));
