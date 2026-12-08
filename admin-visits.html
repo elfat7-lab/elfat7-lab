@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#681923"><title>إدارة زيارات الشركات | معمل الفتح</title>
+<style>
+:root{--wine:#8f2634;--deep:#681923;--bg:#faf8f8;--ink:#332d2e;--muted:#756b6d;--line:#e9dfe1;--white:#fff}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.7 Tahoma,Arial,sans-serif}
+header{background:linear-gradient(120deg,var(--deep),var(--wine));color:white;padding:22px max(18px,calc((100% - 1180px)/2));display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap}
+h1{font-size:23px;margin:0}header p{margin:3px 0 0;color:#f1dfe2;font-size:13px}
+main{max-width:1180px;margin:24px auto;padding:0 16px}.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:19px;margin-bottom:16px;box-shadow:0 8px 25px #55182208}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.between{justify-content:space-between}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}
+h2{font-size:18px;color:var(--deep);margin:0 0 13px}
+label{display:block;font-size:13px;color:var(--muted);font-weight:bold}
+input,select,textarea{width:100%;padding:11px;border:1px solid var(--line);border-radius:9px;background:white;color:var(--ink);font:inherit;margin-top:5px}
+button,.button{border:0;border-radius:9px;padding:10px 15px;background:var(--wine);color:white;font:inherit;font-weight:bold;cursor:pointer;text-decoration:none;display:inline-block}
+button.secondary{background:#f6edef;color:var(--deep);border:1px solid #eadadd}button.danger{background:#7c202c}
+button:disabled{opacity:.5;cursor:not-allowed}.muted{color:var(--muted);font-size:13px}
+.notice{padding:12px;border-radius:9px;background:#f7eff0;color:var(--deep);margin:10px 0}
+.hidden{display:none!important}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.stat{background:#fcf9f9;border:1px solid var(--line);padding:13px;border-radius:12px}.stat b{display:block;font-size:24px;color:var(--wine)}
+table{width:100%;border-collapse:collapse;min-width:760px}th,td{text-align:right;padding:11px;border-bottom:1px solid var(--line);vertical-align:top}th{color:var(--deep);background:#fcf9f9;font-size:13px}.table-wrap{overflow:auto}
+.badge{display:inline-block;padding:3px 9px;border-radius:20px;background:#f7eff0;color:var(--deep);font-size:12px;white-space:nowrap}
+.actions{display:flex;gap:6px;flex-wrap:wrap}.actions button{padding:7px 10px;font-size:12px}
+#login{max-width:420px;margin:55px auto}.top-actions{display:flex;gap:8px;align-items:center}
+@media(max-width:650px){header{padding:18px}.stats{grid-template-columns:repeat(2,1fr)}main{margin:15px auto}.card{padding:15px}}
+</style></head>
+<body>
+<header><div><h1>إدارة زيارات الشركات</h1><p>معمل الفتح لتشخيص أمراض الدواجن</p></div><div class="top-actions"><span id="userEmail" class="muted" style="color:#f5e7e9"></span><button id="logout" class="secondary hidden">تسجيل الخروج</button></div></header>
+<main>
+<section id="login" class="card"><h2>دخول الإدارة</h2><p class="muted">سجّل الدخول بالبريد الإلكتروني وكلمة المرور الخاصة بحساب الإدارة.</p>
+<form id="loginForm"><label>البريد الإلكتروني<input id="email" type="email" autocomplete="username" required value="elfath.lab.vet@gmail.com"></label><label style="margin-top:12px">كلمة المرور<input id="password" type="password" autocomplete="current-password" required></label><button style="width:100%;margin-top:15px">دخول</button></form><div id="loginMsg" class="notice hidden"></div></section>
+<section id="app" class="hidden">
+<div class="card"><div class="row between"><div><h2>ملخص الطلبات</h2><div class="muted">تحديث البيانات عند فتح الصفحة أو الضغط على تحديث.</div></div><button id="refresh" class="secondary">تحديث البيانات</button></div><div class="stats"><div class="stat"><span>كل الطلبات</span><b id="sAll">0</b></div><div class="stat"><span>قيد المراجعة</span><b id="sPending">0</b></div><div class="stat"><span>تمت الموافقة</span><b id="sApproved">0</b></div><div class="stat"><span>زيارات مكتملة</span><b id="sDone">0</b></div></div></div>
+<div class="card"><div class="row between"><h2>إعداد استقبال الطلبات</h2><span id="intakeState" class="badge">—</span></div><p class="muted">الطلبات متاحة من الثلاثاء إلى الجمعة فقط، والزيارات يوم الاثنين.</p><div class="row"><button id="toggleIntake">...</button><button id="pauseIntake" class="secondary">إيقاف الاستقبال</button></div></div>
+<div class="card"><h2>إضافة مواعيد يوم الاثنين</h2><form id="slotForm" class="grid"><label>تاريخ الاثنين<input id="slotDate" type="date" required></label><label>من الساعة<input id="slotStart" type="time" required value="10:00"></label><label>إلى الساعة<input id="slotEnd" type="time" required value="14:00"></label><label>عدد الزيارات المتاحة<input id="slotCapacity" type="number" min="1" max="40" value="12" required></label><div class="row" style="align-self:end"><button>إضافة الموعد</button></div></form><div id="slots" class="muted" style="margin-top:12px"></div></div>
+<div class="card"><div class="row between"><h2>طلبات الزيارة</h2><select id="filter" style="max-width:190px;margin:0"><option value="">كل الحالات</option><option value="pending">قيد المراجعة</option><option value="approved">مقبولة</option><option value="rescheduled">أعيدت جدولتها</option><option value="rejected">مرفوضة</option><option value="completed">مكتملة</option><option value="no_show">لم يحضر</option><option value="cancelled">ملغاة</option></select></div><div class="table-wrap"><table><thead><tr><th>الشركة / المندوب</th><th>التواصل</th><th>المنتجات</th><th>أماكن التوافر</th><th>تاريخ الطلب</th><th>الحالة / الموعد</th><th>الإجراء</th></tr></thead><tbody id="requestsBody"><tr><td colspan="7">جارٍ التحميل...</td></tr></tbody></table></div></div>
+</section>
+<div id="globalMsg" class="notice hidden"></div>
+</main>
+<script type="module">
+import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
+const URL='https://zlrpaivzqibjlduefbxa.supabase.co';
+const KEY='sb_publishable_qMgNi5byA6PFGl_SsMJMzg_7Xxh7lu8';
+const db=createClient(URL,KEY);
+const $=id=>document.getElementById(id);
+let requests=[],slots=[],settings=null;
+const labels={pending:'قيد المراجعة',approved:'مقبول',rejected:'مرفوض',rescheduled:'أعيدت جدولته',cancelled:'ملغي',completed:'مكتمل',no_show:'لم يحضر'};
+function msg(s,where='globalMsg'){const el=$(where);el.textContent=s;el.classList.remove('hidden')}
+function hide(id){$(id).classList.add('hidden')}
+function dateLabel(d){return d?new Date(d+'T12:00:00').toLocaleDateString('ar-EG',{weekday:'short',year:'numeric',month:'short',day:'numeric'}):'—'}
+async function checkStaff(user){const {data,error}=await db.from('staff_users').select('role,is_active').eq('user_id',user.id).maybeSingle();if(error||!data||!data.is_active){await db.auth.signOut();throw new Error('هذا الحساب ليس لديه صلاحية دخول لوحة الإدارة.');}return data}
+async function showApp(user){const staff=await checkStaff(user);$('login').classList.add('hidden');$('app').classList.remove('hidden');$('logout').classList.remove('hidden');$('userEmail').textContent=user.email+' · '+staff.role;await loadAll()}
+async function loadAll(){const [a,b,c]=await Promise.all([db.from('visit_requests').select('*, companies(name), representatives(full_name,phone,products,product_locations), weekly_slots(visit_date,start_time,end_time)').order('created_at',{ascending:false}),db.from('weekly_slots').select('*').order('visit_date',{ascending:true}),db.from('booking_settings').select('*').eq('id',1).single()]);
+if(a.error||b.error||c.error){msg('تعذر تحميل البيانات: '+(a.error?.message||b.error?.message||c.error?.message));return}
+requests=a.data||[];slots=b.data||[];settings=c.data;render()}
+function render(){const count=s=>requests.filter(x=>x.status===s).length;$('sAll').textContent=requests.length;$('sPending').textContent=count('pending');$('sApproved').textContent=count('approved');$('sDone').textContent=count('completed');
+$('intakeState').textContent=settings.intake_open?'استقبال الطلبات مفتوح':'استقبال الطلبات متوقف';$('toggleIntake').textContent=settings.intake_open?'إغلاق الاستقبال':'فتح الاستقبال';
+$('slots').innerHTML=slots.length?slots.map(s=>'<div class="row" style="padding:8px 0;border-bottom:1px solid #eee"><span>'+dateLabel(s.visit_date)+' · '+s.start_time.slice(0,5)+'–'+s.end_time.slice(0,5)+' · سعة '+s.capacity+'</span><span class="badge">'+(s.is_open?'متاح':'مغلق')+'</span><button class="secondary" data-slot="'+s.id+'">'+(s.is_open?'إغلاق':'فتح')+'</button></div>').join(''):'لا توجد مواعيد مضافة بعد.';
+const f=$('filter').value;const rows=requests.filter(r=>!f||r.status===f);$('requestsBody').innerHTML=rows.length?rows.map(r=>{const rep=r.representatives||{},slot=r.weekly_slots;return '<tr><td><b>'+esc(r.companies?.name||'—')+'</b><br>'+esc(rep.full_name||'—')+'<br><span class="muted">'+esc(r.optional_notes||'')+'</span></td><td><span dir="ltr">'+esc(rep.phone||'—')+'</span></td><td>'+esc(rep.products||'—')+'</td><td>'+esc(rep.product_locations||'—')+'</td><td>'+dateLabel(r.requested_on)+'</td><td><span class="badge">'+(labels[r.status]||r.status)+'</span><br>'+(slot?dateLabel(slot.visit_date)+' '+slot.start_time.slice(0,5):'—')+'</td><td><div class="actions"><select data-status="'+r.id+'" aria-label="الحالة"><option value="'+r.status+'">'+(labels[r.status]||r.status)+'</option>'+Object.entries(labels).filter(([k])=>k!==r.status).map(([k,v])=>'<option value="'+k+'">'+v+'</option>').join('')+'</select><select data-assign="'+r.id+'" aria-label="تحديد الموعد"><option value="">تحديد موعد</option>'+slots.filter(s=>s.is_open).map(s=>'<option value="'+s.id+'" '+(s.id===r.assigned_slot_id?'selected':'')+'>'+dateLabel(s.visit_date)+' '+s.start_time.slice(0,5)+'</option>').join('')+'</select><button data-save="'+r.id+'">حفظ</button><button class="secondary" data-wa="'+r.id+'">واتساب</button></div></td></tr>'}).join(''):'<tr><td colspan="7">لا توجد طلبات في هذه الحالة.</td></tr>'}
+function esc(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+$('loginForm').addEventListener('submit',async e=>{e.preventDefault();hide('loginMsg');const {data,error}=await db.auth.signInWithPassword({email:$('email').value.trim(),password:$('password').value});if(error){msg('تعذر تسجيل الدخول: '+error.message,'loginMsg');return}try{await showApp(data.user)}catch(err){msg(err.message,'loginMsg')}});
+$('logout').onclick=async()=>{await db.auth.signOut();location.reload()};
+$('refresh').onclick=loadAll;$('filter').onchange=render;
+$('toggleIntake').onclick=async()=>{const {error}=await db.from('booking_settings').update({intake_open:!settings.intake_open}).eq('id',1);if(error){msg('تعذر تحديث الإعداد: '+error.message);return}await loadAll()};
+$('pauseIntake').onclick=async()=>{const {error}=await db.from('booking_settings').update({intake_open:false}).eq('id',1);if(error){msg(error.message);return}await loadAll()};
+$('slotForm').onsubmit=async e=>{e.preventDefault();const d=$('slotDate').value;if(!d||new Date(d+'T12:00:00').getDay()!==1){msg('يجب اختيار تاريخ يوم الاثنين فقط.');return}const {error}=await db.from('weekly_slots').insert({visit_date:d,start_time:$('slotStart').value,end_time:$('slotEnd').value,capacity:Number($('slotCapacity').value),is_open:true});if(error){msg('تعذر إضافة الموعد: '+error.message);return}msg('تمت إضافة الموعد.');await loadAll()};
+$('slots').onclick=async e=>{const id=e.target.dataset.slot;if(!id)return;const s=slots.find(x=>x.id===id);const {error}=await db.from('weekly_slots').update({is_open:!s.is_open}).eq('id',id);if(error){msg(error.message);return}await loadAll()};
+$('requestsBody').onclick=async e=>{const id=e.target.dataset.save;if(id){const status=document.querySelector('[data-status="'+id+'"]').value;const slot=document.querySelector('[data-assign="'+id+'"]').value||null;const patch={status,assigned_slot_id:slot};const {error}=await db.from('visit_requests').update(patch).eq('id',id);if(error){msg('تعذر حفظ الطلب: '+error.message);return}msg('تم حفظ التعديل.');await loadAll();return}
+const wa=e.target.dataset.wa;if(wa){const r=requests.find(x=>x.id===wa),rep=r.representatives||{},s=slots.find(x=>x.id===r.assigned_slot_id);if(!s){msg('حدد موعدًا للزيارة أولًا.');return}const phone=(rep.phone||'').replace(/\D/g,'').replace(/^0/,'20');const text='نؤكد لحضرتك موعد زيارة '+(r.companies?.name||'الشركة')+' إلى معمل الفتح يوم الاثنين '+dateLabel(s.visit_date)+' الساعة '+s.start_time.slice(0,5)+'. يسعدنا استقبالكم.';window.open('https://wa.me/'+phone+'?text='+encodeURIComponent(text),'_blank');}}
+const {data:{user}}=await db.auth.getUser();if(user){try{await showApp(user)}catch(e){$('login').classList.remove('hidden');msg(e.message,'loginMsg')}}
+</script></body></html>
