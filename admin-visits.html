@@ -33,7 +33,7 @@ table{width:100%;border-collapse:collapse;min-width:760px}th,td{text-align:right
 <section id="app" class="hidden">
 <div class="card"><div class="row between"><div><h2>ملخص الطلبات</h2><div class="muted">تحديث البيانات عند فتح الصفحة أو الضغط على تحديث.</div></div><button id="refresh" class="secondary">تحديث البيانات</button></div><div class="stats"><div class="stat"><span>كل الطلبات</span><b id="sAll">0</b></div><div class="stat"><span>قيد المراجعة</span><b id="sPending">0</b></div><div class="stat"><span>تمت الموافقة</span><b id="sApproved">0</b></div><div class="stat"><span>زيارات مكتملة</span><b id="sDone">0</b></div></div></div>
 <div class="card"><div class="row between"><h2>إعداد استقبال الطلبات</h2><span id="intakeState" class="badge">—</span></div><p class="muted">الطلبات متاحة من الثلاثاء إلى الجمعة فقط، والزيارات يوم الاثنين.</p><div class="row"><button id="toggleIntake">...</button><button id="pauseIntake" class="secondary">إيقاف الاستقبال</button></div></div>
-<div class="card"><h2>إضافة مواعيد يوم الاثنين</h2><form id="slotForm" class="grid"><label>تاريخ الاثنين<input id="slotDate" type="date" required></label><label>من الساعة<input id="slotStart" type="time" required value="10:00"></label><label>إلى الساعة<input id="slotEnd" type="time" required value="14:00"></label><label>عدد الزيارات المتاحة<input id="slotCapacity" type="number" min="1" max="40" value="12" required></label><div class="row" style="align-self:end"><button>إضافة الموعد</button></div></form><div id="slots" class="muted" style="margin-top:12px"></div></div>
+<div class="card"><h2>إضافة مواعيد يوم الاثنين</h2><form id="slotForm" class="grid"><label>تاريخ الاثنين<input id="slotDate" type="date" required></label><label>من الساعة<input id="slotStart" type="time" required value="10:00"></label><label>إلى الساعة<input id="slotEnd" type="time" required value="14:00"></label><label>عدد الزيارات المتاحة<input id="slotCapacity" type="number" min="1" max="40" value="12" required></label><div class="row" style="align-self:end"><button id="addSlotBtn" type="submit">إضافة الموعد</button></div></form><div id="slotMsg" class="notice hidden" role="status" aria-live="polite" style="margin-top:12px"></div><div id="slots" class="muted" style="margin-top:12px"></div></div>
 <div class="card"><div class="row between"><h2>طلبات الزيارة</h2><select id="filter" style="max-width:190px;margin:0"><option value="">كل الحالات</option><option value="pending">قيد المراجعة</option><option value="approved">مقبولة</option><option value="rescheduled">أعيدت جدولتها</option><option value="rejected">مرفوضة</option><option value="completed">مكتملة</option><option value="no_show">لم يحضر</option><option value="cancelled">ملغاة</option></select></div><div class="table-wrap"><table><thead><tr><th>رقم الطلب</th><th>الشركة / المندوب</th><th>التواصل</th><th>المنتجات</th><th>أماكن التوافر</th><th>تاريخ الطلب</th><th>الحالة / الموعد</th><th>الإجراء</th></tr></thead><tbody id="requestsBody"><tr><td colspan="8">جارٍ التحميل...</td></tr></tbody></table></div></div>
 </section>
 <div id="globalMsg" class="notice hidden"></div>
@@ -66,7 +66,23 @@ $('logout').onclick=async()=>{await db.auth.signOut();location.reload()};
 $('refresh').onclick=loadAll;$('filter').onchange=render;
 $('toggleIntake').onclick=async()=>{const {error}=await db.from('booking_settings').update({intake_open:!settings.intake_open}).eq('id',1);if(error){msg('تعذر تحديث الإعداد: '+error.message);return}await loadAll()};
 $('pauseIntake').onclick=async()=>{const {error}=await db.from('booking_settings').update({intake_open:false}).eq('id',1);if(error){msg(error.message);return}await loadAll()};
-$('slotForm').onsubmit=async e=>{e.preventDefault();const d=$('slotDate').value;if(!d||new Date(d+'T12:00:00').getDay()!==1){msg('يجب اختيار تاريخ يوم الاثنين فقط.');return}const {error}=await db.from('weekly_slots').insert({visit_date:d,starts_at:$('slotStart').value,ends_at:$('slotEnd').value,capacity:Number($('slotCapacity').value),is_open:true});if(error){msg('تعذر إضافة الموعد: '+error.message);return}msg('تمت إضافة الموعد.');await loadAll()};
+$('slotForm').addEventListener('submit',async e=>{
+ e.preventDefault();
+ const button=$('addSlotBtn'); button.disabled=true; button.textContent='جارٍ إضافة الموعد...'; hide('slotMsg');
+ try{
+  const d=$('slotDate').value, from=$('slotStart').value, to=$('slotEnd').value, capacity=Number($('slotCapacity').value);
+  if(!d||new Date(d+'T12:00:00').getDay()!==1){msg('يجب اختيار تاريخ يوم الاثنين فقط.','slotMsg');return}
+  if(!from||!to||to<=from){msg('وقت النهاية يجب أن يكون بعد وقت البداية.','slotMsg');return}
+  if(!Number.isInteger(capacity)||capacity<1||capacity>40){msg('عدد الزيارات يجب أن يكون من 1 إلى 40.','slotMsg');return}
+  const {data,error}=await db.from('weekly_slots').insert({visit_date:d,starts_at:from,ends_at:to,capacity,is_open:true}).select('id,visit_date,starts_at,ends_at,capacity,is_open').single();
+  if(error) throw error;
+  if(!data?.id) throw new Error('لم يؤكد النظام حفظ الموعد.');
+  msg('تمت إضافة الموعد بنجاح: '+dateLabel(data.visit_date)+' من '+data.starts_at.slice(0,5)+' إلى '+data.ends_at.slice(0,5)+'.','slotMsg');
+  $('slotForm').reset(); $('slotStart').value='10:00'; $('slotEnd').value='14:00'; $('slotCapacity').value='12';
+  await loadAll();
+ }catch(error){msg('تعذر إضافة الموعد: '+(error.message||'خطأ غير معروف'),'slotMsg')}
+ finally{button.disabled=false;button.textContent='إضافة الموعد'}
+});
 $('slots').onclick=async e=>{const id=e.target.dataset.slot;if(!id)return;const s=slots.find(x=>x.id===id);const {error}=await db.from('weekly_slots').update({is_open:!s.is_open}).eq('id',id);if(error){msg(error.message);return}await loadAll()};
 $('requestsBody').addEventListener('click',async e=>{const btn=e.target.closest('button');if(!btn)return;
 const assignId=btn.dataset.assignSave;if(assignId){const slot=document.querySelector('[data-assign="'+assignId+'"]').value;if(!slot){rowMsg(assignId,'اختر موعدًا من القائمة أولًا.');return}const {data,error}=await db.from('visit_requests').update({assigned_slot_id:slot}).eq('id',assignId).select('id,assigned_slot_id').maybeSingle();if(error||!data||data.assigned_slot_id!==slot){rowMsg(assignId,'تعذر تأكيد الموعد: '+(error?.message||'لم يتم التحقق من حفظ الموعد.'));return}rowMsg(assignId,'تم حفظ الموعد بنجاح.');await loadAll();return}
