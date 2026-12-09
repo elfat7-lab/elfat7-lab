@@ -68,7 +68,7 @@ select{width:100%;border:0;outline:0;background:transparent;color:var(--forest);
 .btn-primary:hover{background:#842332}
 .btn-gold{background:var(--gold-soft);border-color:#e8d2d5;color:#842332}
 .btn-full{grid-column:1/-1}
-.phone{direction:ltr;display:inline-block;white-space:nowrap}
+.phone{direction:ltr;unicode-bidi:isolate;display:inline-block;white-space:nowrap;text-align:left}
 .helper{font-size:13px;line-height:1.9;color:var(--muted);margin:14px 0 0}
 .map-box{padding:18px;border-radius:15px;background:var(--forest-soft);border:1px solid #eee3e5}
 .map-box .helper{margin-top:8px}
@@ -410,9 +410,9 @@ input,textarea,select,[contenteditable="true"]{-webkit-user-select:text;user-sel
 <h2 class="section-heading"><span class="section-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3H4a1 1 0 0 0-1 1c0 9.4 7.6 17 17 17a1 1 0 0 0 1-1v-3l-5-2-2 3a14 14 0 0 1-7-7l3-2-2-5Z"/></svg></span><span data-i18n="contactTitle">تواصل مع المعمل</span></h2>
 <div class="actions">
 <a class="btn btn-primary btn-full" id="wa" href="https://wa.me/201550221951" target="_blank" rel="noopener" data-i18n="whatsappLab">واتساب المعمل</a>
-<a class="btn" id="call1" href="tel:+201091895649">0109 189 5649</a>
-<a class="btn" id="call2" href="tel:+201062658455">0106 265 8455</a>
-<a class="btn btn-full" id="call3" href="tel:+201550221951">0155 022 1951</a>
+<a class="btn" id="call1" dir="ltr" class="btn phone" href="tel:+201091895649">0109 189 5649</a>
+<a class="btn" id="call2" dir="ltr" class="btn phone" href="tel:+201062658455">0106 265 8455</a>
+<a class="btn btn-full" id="call3" dir="ltr" class="btn btn-full phone" href="tel:+201550221951">0155 022 1951</a>
 </div>
 </section>
 <section class="section-card">
@@ -444,7 +444,7 @@ input,textarea,select,[contenteditable="true"]{-webkit-user-select:text;user-sel
 </div>
 <div class="payment-item">
 <span class="payment-label">Vodafone Cash</span>
-<span class="payment-value">01061652263</span>
+<span class="payment-value phone">01061652263</span>
 <div class="payment-actions">
 <button class="btn btn-primary" type="button" onclick="openPaymentApp('vodafone','01061652263')" data-i18n="openVodafone">فتح Ana Vodafone</button>
 <button class="btn btn-gold" type="button" onclick="copyPayment('01061652263')" data-i18n="copyNumber">نسخ الرقم</button>
