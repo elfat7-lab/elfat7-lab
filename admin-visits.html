@@ -95,7 +95,7 @@ const greetingLines=[];
 if(companyName) greetingLines.push('السادة/ '+companyName+' المحترمين،');
 if(representativeName) greetingLines.push('عناية الأستاذ/ '+representativeName+' المحترم،');
 if(!greetingLines.length) greetingLines.push('السادة الكرام،');
-const greeting=greetingLines.join('\\n');
+const greeting=greetingLines.join('\n');
 const visitDate=new Date(s.visit_date+'T12:00:00').toLocaleDateString('ar-EG',{weekday:'long',year:'numeric',month:'long',day:'numeric'});
 const [hourPart,minutePart]=s.starts_at.split(':');
 const hour24=Number(hourPart);
