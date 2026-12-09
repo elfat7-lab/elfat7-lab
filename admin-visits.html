@@ -52,7 +52,7 @@ function rowMsg(id,text){const el=document.querySelector('[data-row-msg=\"'+id+'
 function dateLabel(d){return d?new Date(d+'T12:00:00').toLocaleDateString('ar-EG',{weekday:'short',year:'numeric',month:'short',day:'numeric'}):'—'}
 async function checkStaff(user){const {data,error}=await db.from('staff_users').select('role,is_active').eq('user_id',user.id).maybeSingle();if(error||!data||!data.is_active){await db.auth.signOut();throw new Error('هذا الحساب ليس لديه صلاحية دخول لوحة الإدارة.');}return data}
 async function showApp(user){const staff=await checkStaff(user);$('login').classList.add('hidden');$('app').classList.remove('hidden');$('logout').classList.remove('hidden');$('userEmail').textContent=user.email+' · '+staff.role;await loadAll()}
-async function loadAll(){const [a,b,c]=await Promise.all([db.from('visit_requests').select('*, companies(company_name), representatives(full_name,phone,products,product_locations), weekly_slots(visit_date,starts_at,ends_at)').order('created_at',{ascending:false}),db.from('weekly_slots').select('*').order('visit_date',{ascending:true}),db.from('booking_settings').select('*').eq('id',1).single()]);
+async function loadAll(){const [a,b,c]=await Promise.all([db.from('visit_requests').select('*, companies:companies!visit_requests_company_id_fkey(company_name), representatives:representatives!visit_requests_representative_id_fkey(full_name,phone,products,product_locations), weekly_slots:weekly_slots!visit_requests_assigned_slot_id_fkey(visit_date,starts_at,ends_at)').order('created_at',{ascending:false}),db.from('weekly_slots').select('*').order('visit_date',{ascending:true}),db.from('booking_settings').select('*').eq('id',1).single()]);
 if(a.error||b.error||c.error){msg('تعذر تحميل البيانات: '+(a.error?.message||b.error?.message||c.error?.message));return}
 requests=a.data||[];slots=b.data||[];settings=c.data;render()}
 function render(){const count=s=>requests.filter(x=>x.status===s).length;$('sAll').textContent=requests.length;$('sPending').textContent=count('pending');$('sApproved').textContent=count('approved');$('sDone').textContent=count('completed');
@@ -88,8 +88,16 @@ $('requestsBody').addEventListener('click',async e=>{const btn=e.target.closest(
 const assignId=btn.dataset.assignSave;if(assignId){const slot=document.querySelector('[data-assign="'+assignId+'"]').value;if(!slot){rowMsg(assignId,'اختر موعدًا من القائمة أولًا.');return}const {data,error}=await db.from('visit_requests').update({assigned_slot_id:slot}).eq('id',assignId).select('id,assigned_slot_id').maybeSingle();if(error||!data||data.assigned_slot_id!==slot){rowMsg(assignId,'تعذر تأكيد الموعد: '+(error?.message||'لم يتم التحقق من حفظ الموعد.'));return}rowMsg(assignId,'تم حفظ الموعد بنجاح.');await loadAll();return}
 const id=btn.dataset.save;if(id){const status=document.querySelector('[data-status="'+id+'"]').value;const note=document.querySelector('[data-note="'+id+'"]').value;const patch={status,admin_notes:note,attended_at:status==='completed'?new Date().toISOString():null};const {error}=await db.from('visit_requests').update(patch).eq('id',id);if(error){msg('تعذر حفظ الطلب: '+error.message);return}msg('تم حفظ التعديلات.');await loadAll();return}
 const hist=btn.dataset.history;if(hist){const {data,error}=await db.from('visit_history').select('event_type,event_note,created_at').eq('visit_request_id',hist).order('created_at',{ascending:false});if(error){msg('تعذر تحميل السجل: '+error.message);return}const lines=(data||[]).map(x=>new Date(x.created_at).toLocaleString('ar-EG')+' — '+x.event_type+' — '+(x.event_note||''));alert(lines.length?lines.join('\n'):'لا توجد أحداث مسجلة بعد.');return}
-const wa=btn.dataset.wa;if(wa){const r=requests.find(x=>x.id===wa),repData=r?.representatives,rep=Array.isArray(repData)?(repData[0]||{}):(repData||{}),s=slots.find(x=>x.id===r?.assigned_slot_id);if(!s){rowMsg(wa,'حدد الموعد واحفظه أولًا قبل فتح واتساب.');return}const phone=(rep.phone||'').replace(/\D/g,'').replace(/^0/,'20');if(!/^20\d{10}$/.test(phone)){rowMsg(wa,'رقم الهاتف غير صالح لفتح واتساب؛ راجع رقم المندوب في الطلب.');return}const companyRow=Array.isArray(r.companies)?r.companies[0]:r.companies;
-const companyName=String(companyRow?.company_name||'').trim();
+const wa=btn.dataset.wa;if(wa){
+const r=requests.find(x=>x.id===wa);
+if(!r){rowMsg(wa,'تعذر العثور على بيانات الطلب.');return}
+const repData=r.representatives,rep=Array.isArray(repData)?(repData[0]||{}):(repData||{});
+const companyData=r.companies,companyRow=Array.isArray(companyData)?(companyData[0]||{}):(companyData||{});
+const s=slots.find(x=>x.id===r.assigned_slot_id);
+if(!s){rowMsg(wa,'حدد الموعد واحفظه أولًا قبل فتح واتساب.');return}
+const phone=String(rep.phone||'').replace(/\D/g,'').replace(/^0/,'20');
+if(!/^20\d{10}$/.test(phone)){rowMsg(wa,'رقم الهاتف غير صالح لفتح واتساب؛ راجع رقم المندوب في الطلب.');return}
+const companyName=String(companyRow.company_name||'').trim();
 const representativeName=String(rep.full_name||'').trim();
 const greetingLines=[];
 if(companyName) greetingLines.push('السادة/ '+companyName+' المحترمين،');
@@ -98,11 +106,14 @@ if(!greetingLines.length) greetingLines.push('السادة الكرام،');
 const greeting=greetingLines.join('\n');
 const visitDate=new Date(s.visit_date+'T12:00:00').toLocaleDateString('ar-EG',{weekday:'long',year:'numeric',month:'long',day:'numeric'});
 const [hourPart,minutePart]=s.starts_at.split(':');
-const hour24=Number(hourPart);
-const hour12=hour24%12||12;
-const period=hour24<12?'صباحًا':'مساءً';
+const hour24=Number(hourPart),hour12=hour24%12||12,period=hour24<12?'صباحًا':'مساءً';
 const visitTime=String(hour12).padStart(2,'0')+':'+minutePart+' '+period;
-const text=greeting+'\n\nيسعدنا تأكيد موعد زيارتكم إلى معمل الفتح لتشخيص أمراض الدواجن.\n\n📅 التاريخ: '+visitDate+'\n🕙 الموعد: '+visitTime+'\n\nنتطلع إلى استقبالكم، ونسعد بالتعاون معكم.\n\nمع خالص التحية،\nفريق معمل الفتح';const url='https://wa.me/'+phone+'?text='+encodeURIComponent(text);const popup=window.open(url,'_blank','noopener,noreferrer');if(!popup){rowMsg(wa,'منع المتصفح فتح واتساب تلقائيًا. افتح الرابط التالي بالضغط عليه: ');const el=document.querySelector('[data-row-msg=\"'+wa+'\"]');if(el){const a=document.createElement('a');a.href=url;a.target='_blank';a.rel='noopener noreferrer';a.textContent='فتح محادثة واتساب';a.className='button';el.appendChild(a)}}else{rowMsg(wa,'تم فتح رابط واتساب. راجع الرسالة وأرسلها بعد التأكد من التفاصيل.')}}
+const text=greeting+'\n\nيسعدنا تأكيد موعد زيارتكم إلى معمل الفتح لتشخيص أمراض الدواجن.\n\n📅 التاريخ: '+visitDate+'\n🕙 الموعد: '+visitTime+'\n\nنتطلع إلى استقبالكم، ونسعد بالتعاون معكم.\n\nمع خالص التحية،\nفريق معمل الفتح';
+const url='https://wa.me/'+phone+'?text='+encodeURIComponent(text);
+const popup=window.open(url,'_blank','noopener,noreferrer');
+if(!popup){rowMsg(wa,'منع المتصفح فتح واتساب تلقائيًا. افتح الرابط التالي بالضغط عليه: ');const el=document.querySelector('[data-row-msg="'+wa+'"]');if(el){const link=document.createElement('a');link.href=url;link.target='_blank';link.rel='noopener noreferrer';link.textContent='فتح محادثة واتساب';link.className='button';el.appendChild(link)}}
+else{rowMsg(wa,'تم فتح رابط واتساب. راجع الرسالة وأرسلها بعد التأكد من التفاصيل.')}
+}
 });
 const {data:{user}}=await db.auth.getUser();if(user){try{await showApp(user)}catch(e){$('login').classList.remove('hidden');msg(e.message,'loginMsg')}}
 </script></body></html>
