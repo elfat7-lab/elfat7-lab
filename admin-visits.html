@@ -40,9 +40,9 @@ table{width:100%;border-collapse:collapse;min-width:760px}th,td{text-align:right
 </main>
 <script type="module">
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
-const URL='https://zlrpaivzqibjlduefbxa.supabase.co';
+const SUPABASE_URL='https://zlrpaivzqibjlduefbxa.supabase.co';
 const KEY='sb_publishable_qMgNi5byA6PFGl_SsMJMzg_7Xxh7lu8';
-const db=createClient(URL,KEY);
+const db=createClient(SUPABASE_URL,KEY);
 const $=id=>document.getElementById(id);
 let requests=[],slots=[],settings=null;
 const labels={pending:'قيد المراجعة',approved:'مقبول',rejected:'مرفوض',rescheduled:'أعيدت جدولته',cancelled:'ملغي',completed:'مكتمل',no_show:'لم يحضر'};
