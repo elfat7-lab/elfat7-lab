@@ -47,7 +47,8 @@ const $=id=>document.getElementById(id);
 let requests=[],slots=[],settings=null;
 const labels={pending:'قيد المراجعة',approved:'مقبول',rejected:'مرفوض',rescheduled:'أعيدت جدولته',cancelled:'ملغي',completed:'مكتمل',no_show:'لم يحضر'};
 function msg(s,where='globalMsg'){const el=$(where);el.textContent=s;el.classList.remove('hidden')}
-function hide(id){$(id).classList.add('hidden')}\nfunction rowMsg(id,text){const el=document.querySelector('[data-row-msg=\"'+id+'\"]');if(el){el.textContent=text;el.classList.remove('hidden')}}
+function hide(id){$(id).classList.add('hidden')}
+function rowMsg(id,text){const el=document.querySelector('[data-row-msg=\"'+id+'\"]');if(el){el.textContent=text;el.classList.remove('hidden')}}
 function dateLabel(d){return d?new Date(d+'T12:00:00').toLocaleDateString('ar-EG',{weekday:'short',year:'numeric',month:'short',day:'numeric'}):'—'}
 async function checkStaff(user){const {data,error}=await db.from('staff_users').select('role,is_active').eq('user_id',user.id).maybeSingle();if(error||!data||!data.is_active){await db.auth.signOut();throw new Error('هذا الحساب ليس لديه صلاحية دخول لوحة الإدارة.');}return data}
 async function showApp(user){const staff=await checkStaff(user);$('login').classList.add('hidden');$('app').classList.remove('hidden');$('logout').classList.remove('hidden');$('userEmail').textContent=user.email+' · '+staff.role;await loadAll()}
