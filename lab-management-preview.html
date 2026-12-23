@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#681923">
+<title>نظام إدارة معمل الفتح | معاينة أولية</title>
+<style>
+:root{--wine:#8f2634;--deep:#681923;--bg:#f7f5f5;--ink:#30292a;--muted:#786d6f;--line:#eadfe1;--white:#fff;--soft:#f8eff1;--green:#247653;--amber:#94651b}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.7 Tahoma,Arial,sans-serif}
+header{background:linear-gradient(120deg,var(--deep),var(--wine));color:#fff;padding:20px max(18px,calc((100% - 1320px)/2));display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:13px}.mark{width:48px;height:48px;border:1px solid #ffffff55;border-radius:14px;display:grid;place-items:center;font-weight:900;font-size:20px}.brand h1{font-size:20px;margin:0}.brand p{font-size:12px;margin:2px 0 0;color:#f0dfe2}
+.wrap{max-width:1320px;margin:22px auto;padding:0 16px}.notice{background:#fff7e9;border:1px solid #ead7b4;color:#76531d;padding:12px 15px;border-radius:12px;margin-bottom:17px;font-size:13px}
+.layout{display:grid;grid-template-columns:245px minmax(0,1fr);gap:18px}.side,.panel{background:var(--white);border:1px solid var(--line);border-radius:16px;box-shadow:0 8px 28px #4d1b2208}
+.side{padding:13px;height:max-content;position:sticky;top:14px}.nav{display:flex;flex-direction:column;gap:5px}.nav button{border:0;background:transparent;text-align:right;padding:11px 12px;border-radius:10px;color:var(--ink);font:inherit;cursor:pointer}.nav button.active,.nav button:hover{background:var(--soft);color:var(--deep);font-weight:bold}.side small{display:block;color:var(--muted);padding:15px 10px 3px}
+main{min-width:0}.topline{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:16px}.topline h2{margin:0;color:var(--deep);font-size:22px}.muted{color:var(--muted);font-size:13px}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:16px}.stat{padding:16px}.stat span{color:var(--muted);font-size:13px}.stat b{display:block;font-size:27px;color:var(--deep);margin-top:4px}
+.panel{padding:17px;margin-bottom:15px}.panel h3{margin:0 0 13px;color:var(--deep);font-size:17px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.grid.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+label{display:block;color:var(--muted);font-size:13px;font-weight:bold}input,select,textarea{width:100%;padding:10px 11px;border:1px solid var(--line);border-radius:9px;background:#fff;color:var(--ink);font:inherit;margin-top:5px}textarea{min-height:82px;resize:vertical}
+button,.btn{font:inherit;cursor:pointer}.primary,.secondary,.danger{border:0;border-radius:9px;padding:10px 15px;font-weight:bold}.primary{background:var(--wine);color:white}.secondary{background:var(--soft);color:var(--deep);border:1px solid var(--line)}.danger{background:#fbecee;color:#8c2735;border:1px solid #efd4d8}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:13px}.tablewrap{overflow:auto}table{width:100%;border-collapse:collapse;min-width:650px}th,td{text-align:right;padding:11px;border-bottom:1px solid var(--line);vertical-align:middle}th{background:#fcf9f9;color:var(--deep);font-size:13px}td{font-size:14px}.badge{display:inline-block;border-radius:20px;padding:3px 9px;background:var(--soft);color:var(--deep);font-size:12px;white-space:nowrap}.badge.ok{background:#eaf5ef;color:var(--green)}.badge.wait{background:#fff5e6;color:var(--amber)}
+.hidden{display:none!important}.empty{padding:25px;text-align:center;color:var(--muted)}.toolbar{display:flex;gap:9px;flex-wrap:wrap;align-items:center}.toolbar input{max-width:260px;margin:0}.foot{text-align:center;color:var(--muted);font-size:12px;padding:15px}
+@media(max-width:850px){.layout{grid-template-columns:1fr}.side{position:static}.nav{display:grid;grid-template-columns:repeat(3,1fr)}.nav button{text-align:center;font-size:13px}.stats{grid-template-columns:repeat(2,1fr)}.grid.three{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:520px){.nav{grid-template-columns:repeat(2,1fr)}.grid,.grid.three{grid-template-columns:1fr}.topline h2{font-size:19px}.panel{padding:13px}}
+</style></head>
+<body>
+<header><div class="brand"><div class="mark">F7</div><div><h1>نظام إدارة وتشغيل معمل الفتح</h1><p>ELFAT7 LAB · Laboratory Management System</p></div></div><span class="badge" style="background:#ffffff20;color:white">نسخة معاينة أولية</span></header>
+<div class="wrap">
+<div class="notice"><b>تنبيه مهم:</b> هذه معاينة واجهة وتجربة سير العمل فقط. البيانات تُحفظ محليًا على هذا المتصفح لأغراض التجربة، وليست متصلة بقاعدة بيانات المعمل أو حسابات المستخدمين. لا تدخل بيانات عملاء أو نتائج حقيقية هنا.</div>
+<div class="layout">
+<aside class="side"><nav class="nav" id="nav">
+<button class="active" data-page="dashboard">لوحة التحكم</button><button data-page="clients">العملاء</button><button data-page="farms">المزارع</button><button data-page="samples">العينات وطلبات الفحص</button><button data-page="tests">الفحوصات والنتائج</button><button data-page="reports">التقارير</button><button data-page="workflow">دورة العمل</button>
+</nav><small>إصدار تجريبي · المرحلة الأولى</small></aside>
+<main>
+<section id="dashboard" class="page">
+<div class="topline"><div><h2>لوحة التحكم</h2><div class="muted">ملخص حركة العمل داخل المعمل</div></div><button class="primary" onclick="go('samples')">+ تسجيل عينة جديدة</button></div>
+<div class="stats"><div class="panel stat"><span>العملاء</span><b id="nClients">0</b></div><div class="panel stat"><span>المزارع</span><b id="nFarms">0</b></div><div class="panel stat"><span>العينات</span><b id="nSamples">0</b></div><div class="panel stat"><span>تقارير جاهزة</span><b id="nReady">0</b></div></div>
+<div class="panel"><h3>آخر العينات المسجلة</h3><div id="recent"></div></div>
+<div class="panel"><h3>مراحل العمل</h3><div class="grid three"><div><span class="badge">01 · الاستقبال</span><p class="muted">تسجيل العميل والمزرعة والعينة.</p></div><div><span class="badge">02 · الفحص</span><p class="muted">تحديد الفحوصات وتسجيل النتائج.</p></div><div><span class="badge">03 · الاعتماد</span><p class="muted">مراجعة النتيجة وإصدار التقرير.</p></div></div></div>
+</section>
+<section id="clients" class="page hidden">
+<div class="topline"><div><h2>إدارة العملاء</h2><div class="muted">ملف موحد لكل عميل وسجل تعاملاته</div></div></div>
+<form class="panel" id="clientForm"><h3>إضافة عميل</h3><div class="grid three"><label>اسم العميل<input name="name" required></label><label>رقم الهاتف<input name="phone" inputmode="tel" required></label><label>المحافظة / المركز<input name="area"></label><label>البريد الإلكتروني<input name="email" type="email"></label><label>نوع العميل<select name="kind"><option>مربي</option><option>شركة</option><option>طبيب بيطري</option><option>مندوب</option><option>أخرى</option></select></label><label>ملاحظات<input name="notes"></label></div><div class="actions"><button class="primary">حفظ العميل</button></div></form>
+<div class="panel"><div class="topline"><h3>سجل العملاء</h3><input id="clientSearch" placeholder="بحث بالاسم أو الهاتف"></div><div class="tablewrap" id="clientTable"></div></div>
+</section>
+<section id="farms" class="page hidden">
+<div class="topline"><div><h2>إدارة المزارع</h2><div class="muted">ربط كل مزرعة بملف العميل</div></div></div>
+<form class="panel" id="farmForm"><h3>تسجيل مزرعة</h3><div class="grid three"><label>اسم المزرعة<input name="name" required></label><label>العميل<select name="client" id="farmClient" required></select></label><label>الموقع<input name="location"></label><label>نوع الطيور<input name="birds" placeholder="تسمين / بياض / أمهات"></label><label>السلالة<input name="breed"></label><label>العدد التقريبي<input name="count" type="number" min="0"></label><label>العمر (يوم)<input name="age" type="number" min="0"></label><label>تاريخ بداية الدورة<input name="start" type="date"></label></div><div class="actions"><button class="primary">حفظ المزرعة</button></div></form>
+<div class="panel"><h3>المزارع المسجلة</h3><div class="tablewrap" id="farmTable"></div></div>
+</section>
+<section id="samples" class="page hidden">
+<div class="topline"><div><h2>العينات وطلبات الفحص</h2><div class="muted">تسجيل الاستلام وإنشاء رقم تتبع لكل عينة</div></div></div>
+<form class="panel" id="sampleForm"><h3>استلام عينة جديدة</h3><div class="grid three"><label>العميل<select name="client" id="sampleClient" required></select></label><label>المزرعة<select name="farm" id="sampleFarm"></select></label><label>تاريخ الاستلام<input name="date" type="date" required></label><label>نوع الطيور والعمر<input name="birds" placeholder="تسمين – 18 يومًا"></label><label>نوع العينة<input name="type" placeholder="مسحة / أعضاء / دم / نافق"></label><label>عدد العينات<input name="quantity" type="number" min="1" value="1"></label><label>الفحوصات المطلوبة<input name="requested" placeholder="PCR / بكتريولوجي / تشريح..."></label><label>درجة الأولوية<select name="priority"><option>عادية</option><option>عاجلة</option></select></label><label>الحالة عند الاستلام<select name="status"><option>تم الاستلام</option><option>قيد الفحص</option></select></label><label style="grid-column:1/-1">الأعراض والتاريخ المرضي<textarea name="history"></textarea></label></div><div class="actions"><button class="primary">تسجيل العينة</button></div></form>
+<div class="panel"><div class="topline"><h3>سجل العينات</h3><input id="sampleSearch" placeholder="بحث برقم العينة أو العميل"></div><div class="tablewrap" id="sampleTable"></div></div>
+</section>
+<section id="tests" class="page hidden">
+<div class="topline"><div><h2>الفحوصات والنتائج</h2><div class="muted">تسجيل نتيجة كل طلب ومراجعتها قبل الاعتماد</div></div></div>
+<div class="panel"><h3>تحديث نتيجة عينة</h3><form id="resultForm"><div class="grid"><label>العينة<select name="sample" id="resultSample" required></select></label><label>الفحص المنفذ<input name="test" required placeholder="اسم الفحص"></label><label>النتيجة<textarea name="result" required></textarea></label><label>ملاحظات فنية<textarea name="notes"></textarea></label></div><div class="actions"><button class="primary">حفظ النتيجة</button></div></form></div>
+<div class="panel"><h3>نتائج الفحوصات المسجلة</h3><div id="resultList"></div></div>
+</section>
+<section id="reports" class="page hidden">
+<div class="topline"><div><h2>التقارير التشخيصية</h2><div class="muted">مراجعة حالة الطلب وإعداد التقرير النهائي</div></div></div>
+<div class="panel"><h3>طلبات الفحص والتقارير</h3><div class="tablewrap" id="reportTable"></div></div>
+</section>
+<section id="workflow" class="page hidden">
+<div class="topline"><div><h2>دورة العمل داخل المعمل</h2><div class="muted">تسلسل موحد وقابل للتتبع لكل عينة</div></div></div>
+<div class="panel"><h3>المراحل المعتمدة المقترحة</h3><div class="grid"><div><span class="badge">1 · مستلمة</span><p class="muted">تسجيل بيانات العميل والمزرعة والعينة والتحقق من صلاحيتها.</p></div><div><span class="badge">2 · قيد الفحص</span><p class="muted">تحديد الاختبارات وتوزيع المهام على المختصين.</p></div><div><span class="badge">3 · اكتمل الفحص</span><p class="muted">استكمال جميع الاختبارات وتوثيق النتائج الخام.</p></div><div><span class="badge wait">4 · مراجعة واعتماد</span><p class="muted">مراجعة النتائج واعتمادها من المسؤول المخول.</p></div><div><span class="badge ok">5 · التقرير جاهز</span><p class="muted">إصدار تقرير PDF برقم تحقق فريد.</p></div><div><span class="badge ok">6 · تم التسليم</span><p class="muted">تسجيل طريقة التسليم وتاريخه وإشعار العميل.</p></div></div></div>
+<div class="panel"><h3>مبدأ الصلاحيات</h3><p class="muted">موظف الاستقبال يسجل العملاء والعينات، فني المعمل يسجل الفحوصات والنتائج، والطبيب/المسؤول المخول يراجع ويعتمد التقارير. العميل يرى ملفاته وتقاريره المعتمدة فقط.</p></div>
+</section>
+</main></div><div class="foot">معمل الفتح لتشخيص أمراض الدواجن · العلم أساس التشخيص السليم والقرار الصحيح</div>
+</div>
+<script>
+const KEY='elfat7-lab-preview-v1';
+let db=JSON.parse(localStorage.getItem(KEY)||'{"clients":[],"farms":[],"samples":[],"results":[]}');
+const $=id=>document.getElementById(id), esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function save(){localStorage.setItem(KEY,JSON.stringify(db));render()}
+function go(page){document.querySelectorAll('.page').forEach(x=>x.classList.add('hidden'));$(page).classList.remove('hidden');document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===page));render()}
+document.querySelectorAll('#nav button').forEach(b=>b.onclick=()=>go(b.dataset.page));
+function opts(items,placeholder){return '<option value="">'+placeholder+'</option>'+items.map(x=>'<option value="'+esc(x.id)+'">'+esc(x.name||x.code)+'</option>').join('')}
+function table(head,rows){return rows.length?'<table><thead><tr>'+head.map(x=>'<th>'+x+'</th>').join('')+'</tr></thead><tbody>'+rows.join('')+'</tbody></table>':'<div class="empty">لا توجد بيانات مسجلة حتى الآن.</div>'}
+function render(){
+$('nClients').textContent=db.clients.length;$('nFarms').textContent=db.farms.length;$('nSamples').textContent=db.samples.length;$('nReady').textContent=db.samples.filter(x=>x.status==='التقرير جاهز'||x.status==='تم التسليم').length;
+$('farmClient').innerHTML=opts(db.clients,'اختر العميل');$('sampleClient').innerHTML=opts(db.clients,'اختر العميل');$('sampleFarm').innerHTML=opts(db.farms,'اختر المزرعة (اختياري)');$('resultSample').innerHTML=opts(db.samples,'اختر العينة');
+$('clientTable').innerHTML=table(['الاسم','الهاتف','المنطقة','النوع'],db.clients.map(x=>'<tr><td>'+esc(x.name)+'</td><td>'+esc(x.phone)+'</td><td>'+esc(x.area)+'</td><td>'+esc(x.kind)+'</td></tr>'));
+$('farmTable').innerHTML=table(['المزرعة','العميل','الموقع','الطيور','العدد'],db.farms.map(x=>'<tr><td>'+esc(x.name)+'</td><td>'+esc(db.clients.find(c=>c.id===x.client)?.name)+'</td><td>'+esc(x.location)+'</td><td>'+esc(x.birds)+'</td><td>'+esc(x.count)+'</td></tr>'));
+$('sampleTable').innerHTML=table(['رقم العينة','العميل','تاريخ الاستلام','نوع العينة','الفحوصات','الحالة'],db.samples.map(x=>'<tr><td><b>'+esc(x.code)+'</b></td><td>'+esc(db.clients.find(c=>c.id===x.client)?.name)+'</td><td>'+esc(x.date)+'</td><td>'+esc(x.type)+'</td><td>'+esc(x.requested)+'</td><td><span class="badge">'+esc(x.status)+'</span></td></tr>'));
+$('recent').innerHTML=table(['رقم العينة','العميل','التاريخ','الحالة'],db.samples.slice(-5).reverse().map(x=>'<tr><td>'+esc(x.code)+'</td><td>'+esc(db.clients.find(c=>c.id===x.client)?.name)+'</td><td>'+esc(x.date)+'</td><td>'+esc(x.status)+'</td></tr>'));
+$('resultList').innerHTML=db.results.length?db.results.map(x=>'<div style="padding:12px 0;border-bottom:1px solid var(--line)"><b>'+esc(x.test)+'</b> · '+esc(db.samples.find(s=>s.id===x.sample)?.code)+'<p>'+esc(x.result)+'</p><span class="muted">'+esc(x.notes)+'</span></div>').join(''):'<div class="empty">لم تُسجل نتائج بعد.</div>';
+$('reportTable').innerHTML=table(['العينة','العميل','النتائج','الإجراء'],db.samples.map(s=>{const count=db.results.filter(r=>r.sample===s.id).length;return '<tr><td>'+esc(s.code)+'</td><td>'+esc(db.clients.find(c=>c.id===s.client)?.name)+'</td><td>'+count+'</td><td><select aria-label="حالة التقرير" onchange="setStatus(\''+s.id+'\',this.value)">'+['تم الاستلام','قيد الفحص','اكتمل الفحص','مراجعة واعتماد','التقرير جاهز','تم التسليم'].map(v=>'<option '+(s.status===v?'selected':'')+'>'+v+'</option>').join('')+'</select></td></tr>'}));
+}
+function setStatus(id,status){const s=db.samples.find(x=>x.id===id);if(s){s.status=status;save()}}
+function formData(f){return Object.fromEntries(new FormData(f).entries())}
+$('clientForm').onsubmit=e=>{e.preventDefault();db.clients.push({...formData(e.target),id:crypto.randomUUID()});e.target.reset();save();alert('تم حفظ العميل في بيانات المعاينة المحلية.')};
+$('farmForm').onsubmit=e=>{e.preventDefault();db.farms.push({...formData(e.target),id:crypto.randomUUID()});e.target.reset();save();alert('تم حفظ المزرعة في بيانات المعاينة المحلية.')};
+$('sampleForm').onsubmit=e=>{e.preventDefault();const d=formData(e.target);const id=crypto.randomUUID();db.samples.push({...d,id,code:'F7-'+new Date().getFullYear()+'-'+String(db.samples.length+1).padStart(4,'0')});e.target.reset();save();alert('تم تسجيل العينة في بيانات المعاينة المحلية.')};
+$('resultForm').onsubmit=e=>{e.preventDefault();db.results.push({...formData(e.target),id:crypto.randomUUID()});e.target.reset();save();alert('تم حفظ النتيجة في بيانات المعاينة المحلية.')};
+$('clientSearch').oninput=e=>{const q=e.target.value.toLowerCase();$('clientTable').innerHTML=table(['الاسم','الهاتف','المنطقة','النوع'],db.clients.filter(x=>(x.name+' '+x.phone+' '+x.area).toLowerCase().includes(q)).map(x=>'<tr><td>'+esc(x.name)+'</td><td>'+esc(x.phone)+'</td><td>'+esc(x.area)+'</td><td>'+esc(x.kind)+'</td></tr>'))};
+$('sampleSearch').oninput=e=>{const q=e.target.value.toLowerCase();$('sampleTable').innerHTML=table(['رقم العينة','العميل','تاريخ الاستلام','نوع العينة','الفحوصات','الحالة'],db.samples.filter(x=>(x.code+' '+(db.clients.find(c=>c.id===x.client)?.name||'')).toLowerCase().includes(q)).map(x=>'<tr><td>'+esc(x.code)+'</td><td>'+esc(db.clients.find(c=>c.id===x.client)?.name)+'</td><td>'+esc(x.date)+'</td><td>'+esc(x.type)+'</td><td>'+esc(x.requested)+'</td><td>'+esc(x.status)+'</td></tr>'))};
+render();
+</script></body></html>
