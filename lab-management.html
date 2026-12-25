@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#8f2634">
+<meta name="description" content="لوحة تشغيل وإدارة عمليات معمل الفتح لتشخيص أمراض الدواجن">
+<title>إدارة المعمل | معمل الفتح</title>
+<link rel="icon" href="app-icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--red:#8f2634;--red2:#681923;--soft:#f8eff1;--ink:#30292b;--muted:#776c6e;--line:#eadfe1;--bg:#f7f5f5;--white:#fff;--green:#18794e;--amber:#a15c00;--shadow:0 12px 36px #3910180d}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Cairo,Tahoma,Arial,sans-serif;font-size:14px;line-height:1.7}button,input,select,textarea{font:inherit}button{cursor:pointer}.hidden{display:none!important}
+.topbar{background:linear-gradient(115deg,var(--red2),var(--red));color:#fff;padding:13px 22px;display:flex;align-items:center;justify-content:space-between;gap:15px;position:sticky;top:0;z-index:20;box-shadow:0 4px 20px #48121a24}
+.brand{display:flex;align-items:center;gap:12px}.brand img{width:48px;height:48px;object-fit:contain;background:#fff;border-radius:50%;padding:4px}.brand strong{display:block;font-size:16px}.brand small{color:#f2dfe2;font-size:11px}
+.top-actions{display:flex;align-items:center;gap:10px}.user-chip{color:#f8e9eb;font-size:12px}
+.wrap{max-width:1400px;margin:auto;padding:24px 22px 50px}
+.login-wrap{max-width:440px;margin:8vh auto;padding:0 16px}.login-card,.panel,.stat,.modal-card{background:var(--white);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow)}
+.login-card{padding:28px}.login-logo{width:104px;height:104px;object-fit:contain;display:block;margin:0 auto 12px}.login-card h1{text-align:center;color:var(--red);font-size:22px;margin:0}.login-card p{text-align:center;color:var(--muted);margin:4px 0 22px}
+.field{display:grid;gap:5px;margin-bottom:13px}.field label{font-size:12px;color:var(--muted);font-weight:700}.field input,.field select,.field textarea,.toolbar input,.toolbar select{width:100%;border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:#fff;color:var(--ink);outline-color:var(--red)}.field textarea{min-height:88px;resize:vertical}
+.btn{border:0;border-radius:10px;padding:10px 15px;font-weight:800;display:inline-flex;align-items:center;justify-content:center;gap:7px}.btn-primary{background:var(--red);color:#fff}.btn-primary:hover{background:var(--red2)}.btn-light{background:var(--soft);color:var(--red)}.btn-outline{background:#fff;border:1px solid var(--line);color:var(--ink)}.btn-danger{background:#fff0f0;color:#a12525}.btn-sm{padding:6px 10px;font-size:12px}.btn-block{width:100%}
+.notice{padding:11px 13px;border-radius:10px;background:#fff7e8;color:#805000;font-size:12px;margin:14px 0}.error{background:#fff0f0;color:#9a2222}.success{background:#edf8f1;color:#176b43}
+.layout{display:grid;grid-template-columns:220px minmax(0,1fr);gap:20px}.sidebar{background:#fff;border:1px solid var(--line);border-radius:17px;padding:12px;height:max-content;position:sticky;top:88px}.nav-btn{width:100%;border:0;background:transparent;text-align:right;padding:11px 12px;border-radius:10px;color:#5f5557;font-weight:700;display:flex;gap:10px;align-items:center;margin:2px 0}.nav-btn.active,.nav-btn:hover{background:var(--soft);color:var(--red)}.nav-icon{width:22px;text-align:center;font-size:17px}
+.page-head{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;margin:2px 0 18px}.page-head h1{font-size:23px;margin:0;color:var(--red)}.page-head p{margin:3px 0 0;color:var(--muted);font-size:12px}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:18px}.stat{padding:17px}.stat span{display:block;color:var(--muted);font-size:12px}.stat strong{display:block;font-size:27px;color:var(--red);margin-top:3px}
+.panel{padding:18px;margin-bottom:16px}.panel-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:13px}.panel-head h2{font-size:16px;margin:0;color:var(--red)}
+.toolbar{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin-bottom:12px}.toolbar input{max-width:280px}.toolbar select{max-width:190px}
+.table-wrap{overflow:auto;border:1px solid var(--line);border-radius:12px}table{width:100%;border-collapse:collapse;min-width:680px}th,td{padding:10px 12px;text-align:right;border-bottom:1px solid #f0e9ea;vertical-align:middle}th{background:#fbf7f8;color:#685d5f;font-size:11px;white-space:nowrap}td{font-size:12px}tr:last-child td{border-bottom:0}.empty{text-align:center;color:var(--muted);padding:28px!important}
+.badge{display:inline-block;border-radius:99px;padding:3px 9px;font-size:10px;font-weight:800;background:#f0edef;color:#635a5c;white-space:nowrap}.b-green{background:#e8f6ee;color:#176b43}.b-amber{background:#fff4df;color:#8b5600}.b-red{background:#ffeded;color:#a12525}.b-blue{background:#eaf2ff;color:#28558d}
+.grid-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 12px}.grid-form .full{grid-column:1/-1}.actions{display:flex;gap:6px;flex-wrap:wrap}
+.modal{position:fixed;inset:0;background:#1d1113a8;z-index:50;display:grid;place-items:center;padding:16px}.modal-card{width:min(650px,100%);max-height:90vh;overflow:auto;padding:22px}.modal-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}.modal-head h2{font-size:18px;color:var(--red);margin:0}.close{border:0;background:var(--soft);color:var(--red);border-radius:8px;padding:5px 10px}
+.loading{text-align:center;color:var(--muted);padding:35px}.muted{color:var(--muted)}.inline-note{font-size:11px;color:var(--muted);margin-top:8px}
+.toast{position:fixed;bottom:18px;left:18px;z-index:100;padding:12px 18px;border-radius:11px;background:#292124;color:#fff;box-shadow:var(--shadow);max-width:min(420px,90vw)}
+.mobile-menu{display:none}
+@media(max-width:900px){.layout{grid-template-columns:1fr}.sidebar{position:static;display:flex;overflow:auto;gap:4px;padding:7px}.nav-btn{width:auto;white-space:nowrap;margin:0}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.topbar{padding:10px 13px}.brand img{width:40px;height:40px}.brand strong{font-size:13px}.brand small{font-size:9px}.user-chip{display:none}.wrap{padding:15px 11px 35px}.stats{gap:8px}.stat{padding:12px}.stat strong{font-size:23px}.page-head{display:block}.page-head .btn{margin-top:10px}.panel{padding:13px}.grid-form{grid-template-columns:1fr}.grid-form .full{grid-column:auto}}
+</style>
+</head>
+<body>
+<header class="topbar">
+ <div class="brand"><img src="logo-elfat7-transparent.png" alt="شعار معمل الفتح"><div><strong>معمل الفتح | إدارة المعمل</strong><small>Elfat7 Lab — Poultry Disease Diagnosis</small></div></div>
+ <div class="top-actions"><span id="userLabel" class="user-chip"></span><button id="logoutBtn" class="btn btn-light btn-sm hidden">تسجيل الخروج</button></div>
+</header>
+
+<section id="loginScreen" class="login-wrap">
+ <div class="login-card">
+  <img class="login-logo" src="logo-elfat7-transparent.png" alt="شعار المعمل">
+  <h1>بوابة تشغيل المعمل</h1><p>تسجيل دخول الموظفين المصرح لهم فقط</p>
+  <form id="loginForm">
+   <div class="field"><label for="email">البريد الإلكتروني</label><input id="email" type="email" autocomplete="username" required></div>
+   <div class="field"><label for="password">كلمة المرور</label><input id="password" type="password" autocomplete="current-password" required></div>
+   <button class="btn btn-primary btn-block" type="submit">دخول آمن</button>
+  </form>
+  <div id="loginMessage" class="notice hidden"></div>
+  <div class="inline-note">هذه البوابة لا تنشئ حسابات جديدة. يجب أن يكون الحساب مضافًا مسبقًا إلى موظفي المعمل.</div>
+ </div>
+</section>
+
+<main id="appScreen" class="wrap hidden">
+ <div class="layout">
+  <aside class="sidebar" aria-label="القائمة الرئيسية">
+   <button class="nav-btn active" data-page="overview"><span class="nav-icon">▦</span>نظرة عامة</button>
+   <button class="nav-btn" data-page="companies"><span class="nav-icon">▣</span>العملاء</button>
+   <button class="nav-btn" data-page="farms"><span class="nav-icon">⌂</span>المزارع</button>
+   <button class="nav-btn" data-page="samples"><span class="nav-icon">◈</span>العينات</button>
+   <button class="nav-btn" data-page="catalog"><span class="nav-icon">☷</span>كتالوج الفحوصات</button>
+   <button class="nav-btn" data-page="workflow"><span class="nav-icon">⚗</span>طلبات الفحص والنتائج</button>
+   <button class="nav-btn" data-page="audit"><span class="nav-icon">◷</span>سجل العمليات</button>
+  </aside>
+  <section id="content"><div class="loading">جارٍ تحميل لوحة التشغيل…</div></section>
+ </div>
+</main>
+<div id="modalRoot"></div><div id="toast" class="toast hidden" role="status"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+(() => {
+'use strict';
+const SUPABASE_URL='https://zlrpaivzqibjlduefbxa.supabase.co';
+const SUPABASE_KEY='sb_publishable_qMgNi5byA6PFGl_SsMJMzg_7Xxh7lu8';
+const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+const $=id=>document.getElementById(id);
+const state={user:null,staff:null,page:'overview',companies:[],farms:[],samples:[],catalog:[],sampleTests:[],results:[],reports:[],audit:[]};
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=v=>v?new Date(v).toLocaleString('ar-EG',{dateStyle:'medium',timeStyle:'short'}):'—';
+const statusLabel={received:'وصلت المعمل',registered:'مسجلة',in_testing:'قيد الفحص',awaiting_review:'بانتظار المراجعة',completed:'مكتملة',cancelled:'ملغاة',queued:'في الانتظار',in_progress:'قيد التنفيذ',submitted:'مرسلة للمراجعة',approved:'معتمدة',rejected:'مرفوضة',draft:'مسودة',ready:'جاهز',delivered:'تم التسليم',revoked:'ملغي'};
+function toast(msg,bad=false){const el=$('toast');el.textContent=msg;el.style.background=bad?'#8e2020':'#292124';el.classList.remove('hidden');setTimeout(()=>el.classList.add('hidden'),3600)}
+function msg(el,text,bad=false){el.textContent=text;el.className='notice '+(bad?'error':'success');el.classList.remove('hidden')}
+function fail(e){console.error(e);toast(e?.message||'حدث خطأ غير متوقع',true)}
+async function rows(table,select='*',order='created_at',ascending=false){let q=db.from(table).select(select);if(order)q=q.order(order,{ascending});const {data,error}=await q;if(error)throw error;return data||[]}
+async function refresh(){
+ const [companies,farms,samples,catalog,sampleTests,results,reports,audit]=await Promise.all([
+  rows('companies','*','company_name',true),
+  rows('farms','*,companies(company_name)','farm_name',true),
+  rows('lab_samples','*,companies(company_name),farms(farm_name)','received_at',false),
+  rows('lab_test_catalog','*','name_ar',true),
+  rows('lab_sample_tests','*,lab_samples(sample_code,companies(company_name)),lab_test_catalog(name_ar,test_code)','requested_at',false),
+  rows('lab_results','*,lab_sample_tests(sample_id,test_id,lab_samples(sample_code),lab_test_catalog(name_ar,test_code))','created_at',false),
+  rows('lab_reports','*,lab_samples(sample_code)','created_at',false),
+  rows('lab_audit_log','*','created_at',false)
+ ]);
+ Object.assign(state,{companies,farms,samples,catalog,sampleTests,results,reports,audit});
+}
+function pageHead(title,sub,action=''){return '<div class="page-head"><div><h1>'+title+'</h1><p>'+sub+'</p></div>'+action+'</div>'}
+function table(headers,body){return '<div class="table-wrap"><table><thead><tr>'+headers.map(h=>'<th>'+h+'</th>').join('')+'</tr></thead><tbody>'+(body||'<tr><td colspan="'+headers.length+'" class="empty">لا توجد بيانات مسجلة حتى الآن</td></tr>')+'</tbody></table></div>'}
+function badge(status){let cls=['completed','approved','ready','delivered'].includes(status)?'b-green':['urgent','high','in_testing','in_progress','submitted','awaiting_review'].includes(status)?'b-amber':['cancelled','rejected','revoked'].includes(status)?'b-red':'b-blue';return '<span class="badge '+cls+'">'+esc(statusLabel[status]||status||'—')+'</span>'}
+function showModal(title,body){$('modalRoot').innerHTML='<div class="modal" id="activeModal"><div class="modal-card"><div class="modal-head"><h2>'+title+'</h2><button class="close" type="button" onclick="document.getElementById(\'modalRoot\').innerHTML=\'\'">إغلاق ✕</button></div>'+body+'</div></div>'}
+function closeModal(){$('modalRoot').innerHTML=''}
+async function save(table,payload,id){let q=id?db.from(table).update(payload).eq('id',id):db.from(table).insert(payload);const {error}=await q;if(error)throw error;await refresh();render();closeModal();toast('تم حفظ البيانات بنجاح')}
+function field(label,name,value='',type='text',required=false,extra=''){return '<div class="field"><label>'+label+'</label><input name="'+name+'" type="'+type+'" value="'+esc(value)+'" '+(required?'required':'')+' '+extra+'></div>'}
+function selectField(label,name,options,selected='',required=true){return '<div class="field"><label>'+label+'</label><select name="'+name+'" '+(required?'required':'')+'>'+options.map(o=>'<option value="'+esc(o.value)+'" '+(o.value===selected?'selected':'')+'>'+esc(o.label)+'</option>').join('')+'</select></div>'}
+function textArea(label,name,value='',full=true){return '<div class="field '+(full?'full':'')+'"><label>'+label+'</label><textarea name="'+name+'">'+esc(value)+'</textarea></div>'}
+function formShell(id,fields,submit='حفظ البيانات'){return '<form id="'+id+'"><div class="grid-form">'+fields+'</div><button class="btn btn-primary" type="submit">'+submit+'</button></form>'}
+function bindForm(id,handler){$(id).addEventListener('submit',async e=>{e.preventDefault();const b=e.submitter;b.disabled=true;try{await handler(new FormData(e.currentTarget))}catch(err){fail(err);b.disabled=false}})}
+function openCompany(item){showModal(item?'تعديل بيانات العميل':'إضافة عميل جديد',formShell('companyForm',field('اسم الشركة / العميل','company_name',item?.company_name||'','text',true)));bindForm('companyForm',f=>save('companies',{company_name:f.get('company_name').trim()},item?.id))}
+function openFarm(item){const opts=state.companies.map(c=>({value:c.id,label:c.company_name}));if(!opts.length){toast('أضف عميلًا أولًا قبل تسجيل المزرعة',true);return}showModal(item?'تعديل بيانات المزرعة':'إضافة مزرعة',formShell('farmForm',selectField('العميل','company_id',opts,item?.company_id||'')+field('اسم المزرعة','farm_name',item?.farm_name||'','text',true)+field('الموقع','location',item?.location||'')+field('اسم المسؤول','contact_name',item?.contact_name||'')+field('رقم التواصل','contact_phone',item?.contact_phone||'','tel')+textArea('ملاحظات','notes',item?.notes||'')));bindForm('farmForm',f=>save('farms',{company_id:f.get('company_id'),farm_name:f.get('farm_name').trim(),location:f.get('location')||null,contact_name:f.get('contact_name')||null,contact_phone:f.get('contact_phone')||null,notes:f.get('notes')||null},item?.id))}
+function openSample(item){if(!state.companies.length){toast('أضف عميلًا أولًا قبل تسجيل العينة',true);return}const comp=state.companies.map(c=>({value:c.id,label:c.company_name}));const farmOpts=[{value:'',label:'بدون تحديد مزرعة'},...state.farms.map(f=>({value:f.id,label:f.farm_name+' — '+(f.companies?.company_name||'')}))];const priorities=[{value:'low',label:'منخفضة'},{value:'normal',label:'عادية'},{value:'high',label:'عالية'},{value:'urgent',label:'عاجلة'}];const statuses=['received','registered','in_testing','awaiting_review','completed','cancelled'].map(s=>({value:s,label:statusLabel[s]}));const code=item?.sample_code||('F7-'+new Date().toISOString().slice(2,10).replaceAll('-','')+'-'+Math.random().toString(36).slice(2,6).toUpperCase());const fields=field('كود العينة','sample_code',code,'text',true)+selectField('العميل','company_id',comp,item?.company_id||'')+selectField('المزرعة','farm_id',farmOpts,item?.farm_id||'',false)+field('نوع الطيور','bird_type',item?.bird_type||'')+field('عمر القطيع','flock_age',item?.flock_age||'')+field('نوع العينة','sample_type',item?.sample_type||'','text',true)+field('حالة العينة عند الاستلام','sample_condition',item?.sample_condition||'')+field('الكمية','quantity',item?.quantity||'')+selectField('الأولوية','priority',priorities,item?.priority||'normal')+(item?selectField('حالة العينة','status',statuses,item.status):'')+textArea('التاريخ المرضي / وصف الحالة','clinical_history',item?.clinical_history||'')+textArea('ملاحظات','notes',item?.notes||'');showModal(item?'تعديل العينة':'تسجيل عينة جديدة',formShell('sampleForm',fields));bindForm('sampleForm',async f=>{const payload={sample_code:f.get('sample_code').trim(),company_id:f.get('company_id'),farm_id:f.get('farm_id')||null,bird_type:f.get('bird_type')||null,flock_age:f.get('flock_age')||null,sample_type:f.get('sample_type').trim(),sample_condition:f.get('sample_condition')||null,quantity:f.get('quantity')||null,priority:f.get('priority'),clinical_history:f.get('clinical_history')||null,notes:f.get('notes')||null};if(item)payload.status=f.get('status');await save('lab_samples',payload,item?.id)})}
+function openCatalog(item){const fields=field('كود الفحص','test_code',item?.test_code||'','text',true)+field('اسم الفحص بالعربية','name_ar',item?.name_ar||'','text',true)+field('الاسم بالإنجليزية','name_en',item?.name_en||'')+field('التصنيف','category',item?.category||'')+field('المدة المتوقعة (ساعة)','default_turnaround_hours',item?.default_turnaround_hours||'','number',false,'min="1"')+textArea('وصف الفحص','description',item?.description||'')+'<div class="field"><label><input type="checkbox" name="is_active" '+(item?.is_active===false?'':'checked')+'> الفحص نشط ومتاح للاختيار</label></div>';showModal(item?'تعديل فحص':'إضافة فحص للكتالوج',formShell('catalogForm',fields));bindForm('catalogForm',f=>save('lab_test_catalog',{test_code:f.get('test_code').trim(),name_ar:f.get('name_ar').trim(),name_en:f.get('name_en')||null,category:f.get('category')||null,default_turnaround_hours:f.get('default_turnaround_hours')?Number(f.get('default_turnaround_hours')):null,description:f.get('description')||null,is_active:f.get('is_active')==='on'},item?.id))}
+function openAssign(sample){const opts=state.catalog.filter(x=>x.is_active).map(x=>({value:x.id,label:x.name_ar+' ('+x.test_code+')'}));if(!opts.length){toast('أضف فحوصات إلى الكتالوج أولًا',true);return}showModal('إضافة فحص للعينة '+esc(sample.sample_code),formShell('assignForm',selectField('الفحص المطلوب','test_id',opts)+field('موعد التسليم المتوقع','due_at','','datetime-local',false)));bindForm('assignForm',async f=>{const payload={sample_id:sample.id,test_id:f.get('test_id'),status:'queued',due_at:f.get('due_at')?new Date(f.get('due_at')).toISOString():null};const {error}=await db.from('lab_sample_tests').insert(payload);if(error)throw error;await refresh();render();closeModal();toast('تم إسناد الفحص للعينة')})}
+function openResult(test){const old=state.results.find(r=>r.sample_test_id===test.id);const fields=textArea('النتيجة الفنية','result_text',old?.result_text||'')+textArea('التفسير / الدلالة','interpretation',old?.interpretation||'')+textArea('ملاحظة للمراجع','review_note',old?.review_note||'');showModal('إدخال / تحديث نتيجة — '+esc(test.lab_samples?.sample_code||''),formShell('resultForm',fields,'حفظ كمسودة'));bindForm('resultForm',async f=>{const payload={sample_test_id:test.id,result_text:f.get('result_text').trim(),interpretation:f.get('interpretation')||null,status:old?.status||'draft',entered_by:state.user.id};let q=old?db.from('lab_results').update(payload).eq('id',old.id):db.from('lab_results').insert(payload);const {error}=await q;if(error)throw error;await refresh();render();closeModal();toast('تم حفظ النتيجة كمسودة')})}
+async function setTestStatus(id,status){const {error}=await db.from('lab_sample_tests').update({status}).eq('id',id);if(error)throw error;await refresh();render();toast('تم تحديث حالة الفحص')}
+async function submitResult(result){const {error}=await db.from('lab_results').update({status:'submitted'}).eq('id',result.id);if(error)throw error;await refresh();render();toast('تم إرسال النتيجة للمراجعة')}
+async function reviewResult(result,approved){const {error}=await db.from('lab_results').update({status:approved?'approved':'rejected',reviewed_by:state.user.id,reviewed_at:new Date().toISOString()}).eq('id',result.id);if(error)throw error;await refresh();render();toast(approved?'تم اعتماد النتيجة':'تم رفض النتيجة')}
+function overview(){const pending=state.samples.filter(s=>!['completed','cancelled'].includes(s.status)).length;const awaiting=state.results.filter(r=>r.status==='submitted').length;const urgent=state.samples.filter(s=>s.priority==='urgent'&&!['completed','cancelled'].includes(s.status)).length;return pageHead('نظرة عامة','ملخص حالة التشغيل داخل المعمل')+'<div class="stats"><div class="stat"><span>العملاء المسجلون</span><strong>'+state.companies.length+'</strong></div><div class="stat"><span>العينات المسجلة</span><strong>'+state.samples.length+'</strong></div><div class="stat"><span>عينات قيد العمل</span><strong>'+pending+'</strong></div><div class="stat"><span>نتائج بانتظار المراجعة</span><strong>'+awaiting+'</strong></div></div><div class="stats"><div class="stat"><span>المزارع</span><strong>'+state.farms.length+'</strong></div><div class="stat"><span>الفحوصات بالكتالوج</span><strong>'+state.catalog.length+'</strong></div><div class="stat"><span>فحوصات مسندة</span><strong>'+state.sampleTests.length+'</strong></div><div class="stat"><span>عينات عاجلة مفتوحة</span><strong>'+urgent+'</strong></div></div><div class="panel"><div class="panel-head"><h2>أحدث العينات</h2><button class="btn btn-light btn-sm" data-go="samples">عرض كل العينات</button></div>'+table(['كود العينة','العميل','المزرعة','نوع العينة','الأولوية','الحالة','تاريخ الاستلام'],state.samples.slice(0,7).map(s=>'<tr><td><b>'+esc(s.sample_code)+'</b></td><td>'+esc(s.companies?.company_name)+'</td><td>'+esc(s.farms?.farm_name||'—')+'</td><td>'+esc(s.sample_type)+'</td><td>'+badge(s.priority)+'</td><td>'+badge(s.status)+'</td><td>'+fmt(s.received_at)+'</td></tr>').join(''))+'</div><div class="panel"><div class="panel-head"><h2>آخر تحديثات سجل العمليات</h2><button class="btn btn-light btn-sm" data-go="audit">فتح السجل</button></div>'+table(['الجدول','العملية','التاريخ','معرّف السجل'],state.audit.slice(0,5).map(a=>'<tr><td>'+esc(a.entity_table)+'</td><td>'+badge(a.action)+'</td><td>'+fmt(a.created_at)+'</td><td><small>'+esc(a.entity_id||'—')+'</small></td></tr>').join(''))+'</div>'}
+function companiesPage(){return pageHead('العملاء','إدارة الشركات والعملاء المرتبطين بملفات العينات','<button class="btn btn-primary" data-action="add-company">＋ إضافة عميل</button>')+'<div class="panel">'+table(['اسم العميل','عدد المزارع','تاريخ التسجيل','إجراء'],state.companies.map(c=>'<tr><td><b>'+esc(c.company_name)+'</b></td><td>'+state.farms.filter(f=>f.company_id===c.id).length+'</td><td>'+fmt(c.created_at)+'</td><td><button class="btn btn-light btn-sm" data-edit-company="'+c.id+'">تعديل</button></td></tr>').join(''))+'</div>'}
+function farmsPage(){return pageHead('المزارع','ربط كل مزرعة بالعميل التابع لها','<button class="btn btn-primary" data-action="add-farm">＋ إضافة مزرعة</button>')+'<div class="panel">'+table(['المزرعة','العميل','الموقع','المسؤول','رقم التواصل','الحالة','إجراء'],state.farms.map(f=>'<tr><td><b>'+esc(f.farm_name)+'</b></td><td>'+esc(f.companies?.company_name)+'</td><td>'+esc(f.location||'—')+'</td><td>'+esc(f.contact_name||'—')+'</td><td>'+esc(f.contact_phone||'—')+'</td><td>'+badge(f.is_active?'نشطة':'غير نشطة')+'</td><td><button class="btn btn-light btn-sm" data-edit-farm="'+f.id+'">تعديل</button></td></tr>').join(''))+'</div>'}
+function samplesPage(){return pageHead('العينات','استلام العينات ومتابعة حالتها وأولويتها','<button class="btn btn-primary" data-action="add-sample">＋ تسجيل عينة</button>')+'<div class="panel"><div class="toolbar"><input id="sampleSearch" placeholder="بحث بكود العينة أو العميل أو المزرعة"><select id="sampleStatus"><option value="">كل الحالات</option>'+Object.entries(statusLabel).filter(([k])=>['received','registered','in_testing','awaiting_review','completed','cancelled'].includes(k)).map(([k,v])=>'<option value="'+k+'">'+v+'</option>').join('')+'</select></div><div id="sampleTable">'+sampleTable(state.samples)+'</div></div>'}
+function sampleTable(list){return table(['كود العينة','العميل / المزرعة','نوع العينة','الطيور والعمر','الأولوية','الحالة','الاستلام','إجراءات'],list.map(s=>'<tr><td><b>'+esc(s.sample_code)+'</b></td><td>'+esc(s.companies?.company_name)+'<br><small class="muted">'+esc(s.farms?.farm_name||'بدون مزرعة')+'</small></td><td>'+esc(s.sample_type)+'</td><td>'+esc([s.bird_type,s.flock_age].filter(Boolean).join(' — ')||'—')+'</td><td>'+badge(s.priority)+'</td><td>'+badge(s.status)+'</td><td>'+fmt(s.received_at)+'</td><td><div class="actions"><button class="btn btn-light btn-sm" data-edit-sample="'+s.id+'">تعديل</button><button class="btn btn-outline btn-sm" data-assign="'+s.id+'">＋ فحص</button></div></td></tr>').join(''))}
+function catalogPage(){return pageHead('كتالوج الفحوصات','أضف الفحوصات الفعلية التي يقدمها المعمل؛ لا توجد بيانات افتراضية مضافة','<button class="btn btn-primary" data-action="add-catalog">＋ إضافة فحص</button>')+'<div class="panel">'+table(['الكود','اسم الفحص','التصنيف','المدة (ساعة)','الحالة','إجراء'],state.catalog.map(t=>'<tr><td><b>'+esc(t.test_code)+'</b></td><td>'+esc(t.name_ar)+'<br><small class="muted">'+esc(t.name_en||'')+'</small></td><td>'+esc(t.category||'—')+'</td><td>'+esc(t.default_turnaround_hours||'—')+'</td><td>'+badge(t.is_active?'نشط':'غير نشط')+'</td><td><button class="btn btn-light btn-sm" data-edit-catalog="'+t.id+'">تعديل</button></td></tr>').join(''))+'</div>'}
+function workflowPage(){const tests=state.sampleTests;return pageHead('طلبات الفحص والنتائج','إدارة الفحوصات المسندة وإدخال النتائج ومراجعتها')+'<div class="panel"><div class="panel-head"><h2>الفحوصات المسندة للعينات</h2></div>'+table(['كود العينة','العميل','الفحص','الحالة','تاريخ الطلب','موعد التسليم','إجراء'],tests.map(t=>'<tr><td><b>'+esc(t.lab_samples?.sample_code||'—')+'</b></td><td>'+esc(t.lab_samples?.companies?.company_name||'—')+'</td><td>'+esc(t.lab_test_catalog?.name_ar||'—')+'<br><small class="muted">'+esc(t.lab_test_catalog?.test_code||'')+'</small></td><td>'+badge(t.status)+'</td><td>'+fmt(t.requested_at)+'</td><td>'+fmt(t.due_at)+'</td><td><div class="actions"><button class="btn btn-light btn-sm" data-result="'+t.id+'">النتيجة</button><button class="btn btn-outline btn-sm" data-test-status="'+t.id+'">تحديث الحالة</button></div></td></tr>').join(''))+'</div><div class="panel"><div class="panel-head"><h2>النتائج الفنية</h2></div>'+table(['كود العينة','الفحص','النتيجة','الحالة','تاريخ الإدخال','الإجراءات'],state.results.map(r=>'<tr><td>'+esc(r.lab_sample_tests?.lab_samples?.sample_code||'—')+'</td><td>'+esc(r.lab_sample_tests?.lab_test_catalog?.name_ar||'—')+'</td><td>'+esc((r.result_text||'').slice(0,90))+'</td><td>'+badge(r.status)+'</td><td>'+fmt(r.created_at)+'</td><td><div class="actions">'+(r.status==='draft'||r.status==='rejected'?'<button class="btn btn-light btn-sm" data-submit-result="'+r.id+'">إرسال للمراجعة</button>':'')+(r.status==='submitted'?'<button class="btn btn-primary btn-sm" data-approve="'+r.id+'">اعتماد</button><button class="btn btn-danger btn-sm" data-reject="'+r.id+'">رفض</button>':'')+'</div></td></tr>').join(''))+'</div>'}
+function auditPage(){return pageHead('سجل العمليات','سجل تلقائي لتغييرات بيانات التشغيل')+'<div class="panel">'+table(['الجدول','العملية','التاريخ','معرّف السجل','المنفذ'],state.audit.map(a=>'<tr><td>'+esc(a.entity_table)+'</td><td>'+badge(a.action)+'</td><td>'+fmt(a.created_at)+'</td><td><small>'+esc(a.entity_id||'—')+'</small></td><td><small>'+esc(a.actor_id||'—')+'</small></td></tr>').join(''))+'</div>'}
+function render(){const views={overview,companies:companiesPage,farms:farmsPage,samples:samplesPage,catalog:catalogPage,workflow:workflowPage,audit:auditPage};$('content').innerHTML=views[state.page]();document.querySelectorAll('.nav-btn').forEach(b=>b.classList.toggle('active',b.dataset.page===state.page))}
+function setPage(p){state.page=p;render();if(p==='samples'){const input=$('sampleSearch'),sel=$('sampleStatus');const filter=()=>{const q=input.value.trim().toLowerCase(),s=sel.value;const list=state.samples.filter(x=>(!s||x.status===s)&&(!q||[x.sample_code,x.companies?.company_name,x.farms?.farm_name].join(' ').toLowerCase().includes(q)));$('sampleTable').innerHTML=sampleTable(list)};input.addEventListener('input',filter);sel.addEventListener('change',filter)}}
+document.querySelectorAll('.nav-btn').forEach(b=>b.addEventListener('click',()=>setPage(b.dataset.page)));
+$('content').addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;try{
+ if(b.dataset.go){setPage(b.dataset.go);return}
+ if(b.dataset.action==='add-company')return openCompany();
+ if(b.dataset.action==='add-farm')return openFarm();
+ if(b.dataset.action==='add-sample')return openSample();
+ if(b.dataset.action==='add-catalog')return openCatalog();
+ if(b.dataset.editCompany)return openCompany(state.companies.find(x=>x.id===b.dataset.editCompany));
+ if(b.dataset.editFarm)return openFarm(state.farms.find(x=>x.id===b.dataset.editFarm));
+ if(b.dataset.editSample)return openSample(state.samples.find(x=>x.id===b.dataset.editSample));
+ if(b.dataset.editCatalog)return openCatalog(state.catalog.find(x=>x.id===b.dataset.editCatalog));
+ if(b.dataset.assign)return openAssign(state.samples.find(x=>x.id===b.dataset.assign));
+ if(b.dataset.result){const t=state.sampleTests.find(x=>x.id===b.dataset.result);return openResult(t)}
+ if(b.dataset.testStatus){const t=state.sampleTests.find(x=>x.id===b.dataset.testStatus);const options=['queued','in_progress','submitted','approved','rejected','cancelled'];const next=prompt('اكتب الحالة الجديدة:\n'+options.join(' / '),t.status);if(next&&options.includes(next))await setTestStatus(t.id,next);else if(next)toast('الحالة غير صحيحة',true)}
+ if(b.dataset.submitResult){const r=state.results.find(x=>x.id===b.dataset.submitResult);if(confirm('إرسال النتيجة للمراجعة؟'))await submitResult(r)}
+ if(b.dataset.approve){const r=state.results.find(x=>x.id===b.dataset.approve);if(confirm('تأكيد اعتماد النتيجة؟'))await reviewResult(r,true)}
+ if(b.dataset.reject){const r=state.results.find(x=>x.id===b.dataset.reject);if(confirm('تأكيد رفض النتيجة؟'))await reviewResult(r,false)}
+ }catch(err){fail(err)}});
+async function enter(user){state.user=user;const {data:staff,error}=await db.from('staff_users').select('user_id,role,is_active').eq('user_id',user.id).maybeSingle();if(error)throw error;if(!staff||!staff.is_active){await db.auth.signOut();throw new Error('هذا الحساب غير مسجل كموظف نشط في المعمل.')}if(!['owner','admin'].includes(staff.role)){await db.auth.signOut();throw new Error('النسخة الحالية متاحة لمدير المعمل والمالك فقط.')}state.staff=staff;$('loginScreen').classList.add('hidden');$('appScreen').classList.remove('hidden');$('logoutBtn').classList.remove('hidden');$('userLabel').textContent=user.email+' — '+(staff.role==='owner'?'مالك':'مدير');await refresh();render()}
+$('loginForm').addEventListener('submit',async e=>{e.preventDefault();const b=e.submitter;b.disabled=true;$('loginMessage').classList.add('hidden');try{const {data,error}=await db.auth.signInWithPassword({email:$('email').value.trim(),password:$('password').value});if(error)throw error;await enter(data.user)}catch(err){msg($('loginMessage'),err.message||'تعذر تسجيل الدخول',true)}finally{b.disabled=false}});
+$('logoutBtn').addEventListener('click',async()=>{await db.auth.signOut();location.reload()});
+db.auth.onAuthStateChange(async(event,session)=>{if(event==='SIGNED_IN'&&session?.user&&!state.staff){try{await enter(session.user)}catch(err){msg($('loginMessage'),err.message,true)}}});
+(async()=>{const {data:{session}}=await db.auth.getSession();if(session?.user){try{await enter(session.user)}catch(err){msg($('loginMessage'),err.message,true)}}})();
+})();
+</script>
+</body>
+</html>
