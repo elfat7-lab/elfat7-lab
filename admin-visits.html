@@ -52,9 +52,25 @@ function rowMsg(id,text){const el=document.querySelector('[data-row-msg=\"'+id+'
 function dateLabel(d){return d?new Date(d+'T12:00:00').toLocaleDateString('ar-EG',{weekday:'short',year:'numeric',month:'short',day:'numeric'}):'—'}
 async function checkStaff(user){const {data,error}=await db.from('staff_users').select('role,is_active').eq('user_id',user.id).maybeSingle();if(error||!data||!data.is_active||!['owner','admin','coordinator','viewer'].includes(data.role)){await db.auth.signOut();throw new Error('هذا الحساب ليس لديه صلاحية دخول لوحة الإدارة.');}return data}
 async function showApp(user){const staff=await checkStaff(user);staffRole=staff.role;$('login').classList.add('hidden');$('app').classList.remove('hidden');$('logout').classList.remove('hidden');$('userEmail').textContent=user.email+' · '+staff.role;const canManageSettings=['owner','admin'].includes(staffRole);$('toggleIntake').closest('.card').classList.toggle('hidden',!canManageSettings);$('slotForm').closest('.card').classList.toggle('hidden',!canManageSettings);await loadAll()}
-async function loadAll(){const [a,b,c]=await Promise.all([db.from('visit_requests').select('*, companies:companies!visit_requests_company_id_fkey(company_name), representatives:representatives!visit_requests_representative_id_fkey(full_name,phone,products,product_locations), weekly_slots:weekly_slots!visit_requests_assigned_slot_id_fkey(visit_date,starts_at,ends_at)').order('created_at',{ascending:false}),db.from('weekly_slots').select('*').order('visit_date',{ascending:true}),db.from('booking_settings').select('*').eq('id',1).single()]);
-if(a.error||b.error||c.error){msg('تعذر تحميل البيانات: '+(a.error?.message||b.error?.message||c.error?.message));return}
-requests=a.data||[];slots=b.data||[];settings=c.data;render()}
+async function loadAll(){
+ const [a,b,c,d]=await Promise.all([
+  db.from('visit_requests').select('*').order('created_at',{ascending:false}),
+  db.from('weekly_slots').select('*').order('visit_date',{ascending:true}),
+  db.from('booking_settings').select('*').eq('id',1).single(),
+  db.from('companies').select('id,company_name')
+ ]);
+ if(a.error){msg('تعذر تحميل طلبات الزيارة: '+a.error.message);return}
+ requests=a.data||[];
+ slots=b.error?[]:(b.data||[]);
+ settings=c.error?settings:c.data;
+ const companyMap=new Map((d.error?[]:(d.data||[])).map(x=>[x.id,x]));
+ const repIds=[...new Set(requests.map(x=>x.representative_id).filter(Boolean))];
+ let repMap=new Map();
+ if(repIds.length){const reps=await db.from('representatives').select('id,full_name,phone,products,product_locations').in('id',repIds);if(!reps.error)repMap=new Map((reps.data||[]).map(x=>[x.id,x]));}
+ requests=requests.map(r=>({...r,companies:companyMap.get(r.company_id)||null,representatives:repMap.get(r.representative_id)||null,weekly_slots:slots.find(s=>s.id===r.assigned_slot_id)||null}));
+ if(b.error||c.error||d.error)msg('تم تحميل الطلبات، لكن تعذر تحميل بعض بيانات المواعيد أو الإعدادات: '+(b.error?.message||c.error?.message||d.error?.message));
+ render()
+}
 function render(){const count=s=>requests.filter(x=>x.status===s).length;$('sAll').textContent=requests.length;$('sPending').textContent=count('pending');$('sApproved').textContent=count('approved');$('sDone').textContent=count('completed');
 $('intakeState').textContent=settings.intake_open?'استقبال الطلبات مفتوح':'استقبال الطلبات متوقف';$('toggleIntake').textContent=settings.intake_open?'إغلاق الاستقبال':'فتح الاستقبال';
 $('slots').innerHTML=slots.length?slots.map(s=>{const booked=requests.filter(r=>r.assigned_slot_id===s.id&&!['rejected','cancelled'].includes(r.status)).length;const exact=(new Date('1970-01-01T'+s.ends_at)-new Date('1970-01-01T'+s.starts_at))<=10*60*1000;return '<div class="row" style="padding:8px 0;border-bottom:1px solid #eee"><span>'+dateLabel(s.visit_date)+' · '+s.starts_at.slice(0,5)+(exact?'':'–'+s.ends_at.slice(0,5))+' · محجوز '+booked+'/'+s.capacity+'</span><span class="badge">'+(s.is_open&&booked<s.capacity?'متاح':'مكتمل / مغلق')+'</span><button class="secondary" data-slot="'+s.id+'">'+(s.is_open?'إغلاق':'فتح')+'</button></div>'}).join(''):'لا توجد مواعيد مضافة بعد.';if(!['owner','admin'].includes(staffRole))$('slots').querySelectorAll('button').forEach(el=>el.remove());
@@ -118,4 +134,9 @@ else{rowMsg(wa,'تم فتح رابط واتساب. راجع الرسالة وأ�
 }
 });
 const {data:{user}}=await db.auth.getUser();if(user){try{await showApp(user)}catch(e){$('login').classList.remove('hidden');msg(e.message,'loginMsg')}}
+let visitsRefreshTimer=null;
+function startVisitsAutoRefresh(){if(visitsRefreshTimer)clearInterval(visitsRefreshTimer);visitsRefreshTimer=setInterval(()=>{if(document.visibilityState==='visible'&&$('app').classList.contains('hidden')===false)loadAll()},20000)}
+startVisitsAutoRefresh();
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&$('app').classList.contains('hidden')===false)loadAll()});
+window.addEventListener('focus',()=>{if($('app').classList.contains('hidden')===false)loadAll()});
 </script></body></html>
