@@ -26,7 +26,7 @@ table{width:100%;border-collapse:collapse;min-width:760px}th,td{text-align:right
 @media(max-width:650px){header{padding:18px}.stats{grid-template-columns:repeat(2,1fr)}main{margin:15px auto}.card{padding:15px}}
 </style></head>
 <body>
-<header><div><h1>إدارة زيارات الشركات</h1><p>معمل الفتح لتشخيص أمراض الدواجن</p></div><div class="top-actions"><span id="userEmail" class="muted" style="color:#f5e7e9"></span><button id="logout" class="secondary hidden">تسجيل الخروج</button></div></header>
+<header><div><h1>إدارة زيارات الشركات</h1><p>معمل الفتح لتشخيص أمراض الدواجن</p></div><div class="top-actions"><a class="button" href="./index.html" style="background:#fff;color:#681923;border:1px solid #f1dfe2">الصفحة الرئيسية</a><span id="userEmail" class="muted" style="color:#f5e7e9"></span><button id="logout" class="secondary hidden">تسجيل الخروج</button></div></header>
 <main>
 <section id="login" class="card"><h2>دخول الإدارة</h2><p class="muted">سجّل الدخول بالبريد الإلكتروني وكلمة المرور الخاصة بحساب الإدارة.</p>
 <form id="loginForm"><label>البريد الإلكتروني<input id="email" type="email" autocomplete="username" required value="elfath.lab.vet@gmail.com"></label><label style="margin-top:12px">كلمة المرور<input id="password" type="password" autocomplete="current-password" required></label><button style="width:100%;margin-top:15px">دخول</button></form><button type="button" id="forgotPassword" class="secondary" style="width:100%;margin-top:10px">نسيت كلمة المرور؟</button><div id="loginMsg" class="notice hidden"></div></section>
